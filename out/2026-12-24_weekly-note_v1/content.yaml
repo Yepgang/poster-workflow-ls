@@ -1,0 +1,19 @@
+id: weekly-note
+posterDate: "2026-12-24"
+version: 1
+
+template: statement
+theme: bold
+variant: standard
+brief: briefs/weekly-note.yaml
+formats:
+  - moments
+  - square
+
+brand: 周记
+topnote: WEEKLY NOTE / 52
+title: "把日子过成\n自己喜欢的样子。"
+subtitle: "致每一个认真生活的人"
+footer: "2026 · 第 52 周"
+tags:
+  - 本周金句

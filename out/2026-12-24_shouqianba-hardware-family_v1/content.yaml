@@ -1,0 +1,37 @@
+id: shouqianba-hardware-family
+posterDate: "2026-12-24"
+version: 1
+
+template: family
+theme: shouqianba
+variant: standard
+brief: briefs/shouqianba-hardware-family.yaml
+formats:
+  - wide
+
+brand: ""
+logo: assets/logo/shouqianba.svg
+topnote: "全场景硬件"
+
+eyebrow: "HARDWARE FAMILY"
+title: "收钱吧硬件家族"
+subtitle: "收款、称重、扫码、打印，一套配齐"
+footer: "收钱吧 · 千万商家的全能生意帮手"
+
+products:
+  - name: 收银机
+    image: assets/images/products/sqb-dual-screen-cashier.png
+  - name: 收银称重一体机
+    image: assets/images/products/sqb-scale-lifestyle.png
+  - name: 智能POS
+    image: assets/images/products/sqb-smart-pos.png
+  - name: 扫码王5代
+    image: assets/images/products/sqb-qr-master.png
+  - name: 小白盒全能王
+    image: assets/images/products/sqb-minibox.png
+  - name: 云打印机P5
+    image: assets/images/products/sqb-cloud-printer-hi.png
+  - name: 收钱音箱
+    image: assets/images/products/sqb-speaker.png
+  - name: 扫码枪
+    image: assets/images/products/sqb-scanner-gun.png

@@ -1,0 +1,54 @@
+# ============================================================
+# 海报内容模板
+# 复制本文件到 content/ 下，改一个名字，再按需填写。
+# 以 _ 开头的文件不会被 --all 渲染。
+# 字段说明见 docs/wish-guide.md，设计规则见 docs/design-spec.md。
+# ============================================================
+
+id: my-poster                # 输出文件名；中文、英文、数字都可以
+posterDate: "2026-12-31"     # 归档日期，默认今天；用于输出文件夹
+version: 1                   # 改版时 +1，避免覆盖旧图
+
+template: event              # event(活动/报名) | notice(通知/招募) | statement(金句) | family(产品家族)
+theme: warm                  # warm(暖) | cool(清冷) | bold(高对比) | shouqianba(收钱吧品牌)
+variant: standard            # event: standard/type；notice: standard/cards；statement: standard/center
+brief: ""                    # 需求卡路径，如 briefs/your-id.yaml；出图时会一起归档
+formats:                     # 可多选；不写默认只出 xiaohongshu
+  - xiaohongshu              # 小红书 3:4，1080×1440
+  - moments                  # 朋友圈 9:16，1080×1920
+  - square                   # 方图 1:1，1080×1080
+  - wide                     # 横版 16:9，1920×1080（family 模板用）
+
+# ---------- 品牌 ----------
+brand: ""                    # 品牌/主办方文字；没有 logo 时显示在左上角
+logo: ""                     # 本地图片路径，如 assets/logo/your-logo.png
+topnote: ""                  # 右上角小字，如 "2026" 或 "VOL. 03"
+
+# ---------- 主文案 ----------
+eyebrow: ""                  # 标题上方的小标签，如 "周六读书会"
+title: ""                    # 主标题；可用 \n 手动换行
+subtitle: ""                 # 副标题
+body: ""                     # 补充说明（statement 模板用）
+footer: ""                   # 落款或周期（statement / notice 常用）
+
+# ---------- 活动信息 ----------
+datetime: ""                 # 时间；event 模板必填
+location: ""                 # 地点；event 模板必填
+cta: "扫码报名"              # 二维码旁的行动文案
+ctaNote: ""                  # 行动说明，如 "限 20 人 · 免费参加"
+tags: []                     # 底部标签，如 ["免费参加", "限 20 人"]
+
+# ---------- 仅 notice 模板 ----------
+points: []                   # 2-5 条要点，字符串数组，自动编号 01/02...
+
+# ---------- 仅 family 模板 ----------
+products: []                 # 产品数组，每项 {name, image, note?}；建议 8 款以内
+
+# ---------- 视觉 ----------
+photo: ""                    # 图片路径；留空则 event 模板自动用艺术字区域
+badge: ""                    # 图片右上角角标，如 "VOL. 03"
+artWord: ""                  # 无图时的艺术字；留空默认取标题第一个字
+
+# ---------- 二维码（二选一） ----------
+qrData: ""                   # 推荐：填链接/文本，自动生成二维码并校验
+qr: ""                       # 或填二维码图片路径；同时存在时以 qr 图片为准

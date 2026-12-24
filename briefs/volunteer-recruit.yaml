@@ -1,0 +1,46 @@
+id: volunteer-recruit
+project: 社区图书馆志愿者招募
+posterDate: "2026-12-31"
+requester: 社区青年计划
+approver: 社区青年计划负责人
+deadline: "2026-12-29"
+
+scenario: 志愿者招募
+goal: 找到愿意每周六下午来图书馆整理书架、陪孩子阅读的志愿者
+audience: 社区 16 岁以上居民、喜欢书和有耐心的人
+platforms:
+  - xiaohongshu
+  - moments
+
+keyMessage: 周末，一起做点有用的事
+mustHave:
+  - 时间
+  - 地点
+  - 工作内容
+  - 报名二维码
+  - 条件
+cta: 扫码报名
+ctaNote: 滚动招募中
+
+assets:
+  logo: ""
+  photos: []
+  qrSource: https://example.com/volunteer
+
+tone: 清爽、可信、有一点行动感
+references:
+  liked: []
+  disliked:
+    - 太煽情
+    - 像公益募捐
+constraints:
+  - 不出现具体人名
+  - 不承诺志愿服务证书
+
+successMetric: 收到有效报名表单数量
+acceptance:
+  - 时间地点和工作内容清楚
+  - 报名方式明确
+  - 要求不吓人
+approval:
+  note: 直接选版式，再补一句最想强调的点

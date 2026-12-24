@@ -1,0 +1,16 @@
+# Local/temporary render work
+out/.work/
+out/concepts/
+assets/references/
+
+# Dependencies and local environment
+node_modules/
+.env
+.env.*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

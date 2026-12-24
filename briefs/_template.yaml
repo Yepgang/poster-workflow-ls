@@ -1,0 +1,40 @@
+# ============================================================
+# 需求卡 / Creative Brief
+# 出图之前先填这张卡。它决定“做什么、给谁看、怎样算过”，
+# 不决定像素和字体。你不需要自己填完：把需求发给我，我整理，你确认。
+# 保存到 briefs/<id>.yaml，并在海报内容里写：
+#   brief: briefs/<id>.yaml
+# ============================================================
+
+id: my-poster
+project: ""                    # 项目/活动名
+posterDate: "2026-12-31"
+requester: ""                  # 谁提的需求
+approver: ""                   # 谁拍板
+deadline: ""                   # 希望什么时候拿到
+
+scenario: ""                   # 场景：社区活动/招募/通知/金句...
+goal: ""                       # 一句话：让谁做什么
+audience: ""                   # 给谁看
+platforms: [xiaohongshu]       # 发布平台/尺寸
+
+keyMessage: ""                 # 只能记住的一句话
+mustHave: []                   # 必须出现的信息：时间、地点、二维码、logo...
+cta: ""                        # 行动入口文案
+ctaNote: ""                    # 行动补充，如“限 20 人 / 免费”
+
+assets:
+  logo: ""                     # logo 路径
+  photos: []                   # 可用图片路径
+  qrSource: ""                 # 二维码链接或说明
+
+tone: ""                       # 感觉：温暖/清冷/高对比/正式/活泼...
+references:
+  liked: []                    # 喜欢、可借鉴的参考（链接或描述）
+  disliked: []                 # 不要做成什么样的参考
+constraints: []                # 老板明确不要/不能改的限制
+
+successMetric: ""              # 成功标准：报名/到场/扫码/通知到人...
+acceptance: []                 # 验收清单：怎样算 OK
+approval:
+  note: ""                     # 确认方式：微信确认/会议拍板/直接选 A/B/C

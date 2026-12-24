@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "id": "weekly-note",
+  "title": "把日子过成\n自己喜欢的样子。",
+  "posterDate": "2026-12-24",
+  "version": "1",
+  "template": "statement",
+  "theme": "bold",
+  "variant": "standard",
+  "brand": "周记",
+  "generatedAt": "2026-12-24T13:54:42.540Z",
+  "source": "content\\examples\\weekly-note.yaml",
+  "warnings": [],
+  "outputs": {
+    "moments": {
+      "file": "weekly-note-moments.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 91684,
+      "sha256": "e916a5e7426eea493652be6368e8666da67fdb705cd4ce0c15ab2924ffe3d6a9",
+      "qrDecoded": null,
+      "qrVerified": null,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.1245,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0.0035
+        }
+      }
+    },
+    "square": {
+      "file": "weekly-note-square.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 61027,
+      "sha256": "0fd8a48d085e9e7eba5107f46b81698dc2c7e483368595c27e910c5b932db42e",
+      "qrDecoded": null,
+      "qrVerified": null,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.1539,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0.0034
+        }
+      }
+    }
+  },
+  "brief": "brief.yaml",
+  "delivery": {
+    "dir": "delivery",
+    "jpegQuality": 88,
+    "files": [
+      {
+        "format": "moments",
+        "file": "web/weekly-note-moments.jpg",
+        "width": 1080,
+        "height": 1920,
+        "label": "朋友圈 9:16",
+        "bytes": 141455,
+        "sha256": "de44e22b87b0707425eee8c772cf4a65f73b40416a47494b45fd43629ec455cb",
+        "source": "weekly-note-moments.png"
+      },
+      {
+        "format": "square",
+        "file": "web/weekly-note-square.jpg",
+        "width": 1080,
+        "height": 1080,
+        "label": "方图 1:1",
+        "bytes": 83523,
+        "sha256": "38555a5a81c96097aaabd90e629419523da31e3df795e024bd1699349f5c6b22",
+        "source": "weekly-note-square.png"
+      }
+    ]
+  }
+}

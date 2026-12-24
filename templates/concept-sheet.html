@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="{{baseHref}}">
+  <title>{{title}} · 方向稿</title>
+  <link rel="stylesheet" href="templates/base.css">
+  <link rel="stylesheet" href="templates/concept-sheet.css">
+</head>
+<body style="height: {{sheetHeight}}px">
+  <div class="sheet" style="height: {{sheetHeight}}px">
+    <header class="sheet-header">
+      <div>
+        <p class="sheet-kicker">DIRECTION BOARD / 方向稿</p>
+        <h1>{{title}}</h1>
+        <p class="sheet-sub">{{posterDate}} · {{formatLabel}} · 基础主题：{{baseThemeLabel}}</p>
+      </div>
+      <div class="sheet-note">先选方向<br><span>再精修</span></div>
+    </header>
+
+    <div class="direction-grid">
+      {{#directions}}
+      <section class="direction">
+        <div class="direction-head">
+          <span class="letter">{{key}}</span>
+          <span class="direction-label">{{label}}</span>
+        </div>
+        <div class="phone {{format}}"><img src="{{image}}" alt=""></div>
+        <p class="direction-desc">{{desc}}</p>
+        <p class="direction-meta">版式 {{variant}} · 主题 {{themeLabel}}</p>
+      </section>
+      {{/directions}}
+    </div>
+
+    <footer class="sheet-footer">
+      给老板的话：A / B / C 是三个方向，不是最终版。选定一个，我再在它上面精修。
+    </footer>
+  </div>
+</body>
+</html>

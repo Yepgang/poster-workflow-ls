@@ -1,0 +1,29 @@
+id: reading-club-photo
+posterDate: "2026-12-27"
+version: 1
+
+template: event
+theme: warm
+variant: standard
+brief: briefs/reading-club.yaml
+formats:
+  - xiaohongshu
+  - moments
+
+brand: 周末读书会
+logo: assets/logo/example-reading.svg
+topnote: WEEKEND READING CLUB
+eyebrow: 周六读书会
+title: "把周末\n还给一本书"
+subtitle: "《人间值得》线下共读，带一本你最近读完的书"
+datetime: "12 月 27 日 周六 14:00"
+location: "三楼共享客厅"
+cta: "扫码报名"
+ctaNote: "限 20 人 · 免费参加"
+tags:
+  - 免费参加
+  - 限 20 人
+  - 带书来
+badge: "VOL. 03"
+photo: assets/images/illustration-reading.svg
+qrData: "https://example.com/reading-club"

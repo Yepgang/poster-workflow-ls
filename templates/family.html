@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="{{theme}}" data-format="{{format}}" data-variant="{{variant}}">
+<head>
+  <meta charset="utf-8">
+  <base href="{{baseHref}}">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="templates/base.css">
+  <link rel="stylesheet" href="templates/themes/{{theme}}.css">
+  <link rel="stylesheet" href="templates/family.css">
+</head>
+<body>
+  <main class="poster family">
+    <header class="family-top">
+      <div class="family-brand">
+        {{#logo}}<img class="family-logo" src="{{logo}}" alt="">{{/logo}}
+        {{^logo}}{{#brand}}<span class="brand-name">{{brand}}</span>{{/brand}}{{/logo}}
+      </div>
+      {{#topnote}}<span class="family-topnote">{{topnote}}</span>{{/topnote}}
+    </header>
+
+    <section class="family-head">
+      {{#eyebrow}}<p class="eyebrow">{{eyebrow}}</p>{{/eyebrow}}
+      <h1 class="title" data-fit data-max-lines="1">{{title}}</h1>
+      {{#subtitle}}<p class="subtitle">{{subtitle}}</p>{{/subtitle}}
+    </section>
+
+    <section class="family-grid">
+      {{#products}}
+      <article class="product-card">
+        <div class="product-image"><img src="{{image}}" alt="{{name}}"></div>
+        <h2 class="product-name">{{name}}</h2>
+        {{#note}}<p class="product-note">{{note}}</p>{{/note}}
+      </article>
+      {{/products}}
+    </section>
+
+    <footer class="family-foot">{{footer}}</footer>
+  </main>
+  <script src="assets/fit.js"></script>
+</body>
+</html>

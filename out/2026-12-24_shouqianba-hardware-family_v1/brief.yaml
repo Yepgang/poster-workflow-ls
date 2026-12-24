@@ -1,0 +1,62 @@
+id: shouqianba-hardware-family
+project: 收钱吧硬件家族
+posterDate: "2026-12-24"
+requester: 需求方（同事）/ 用户转述
+approver: 老板
+deadline: "待确认"
+
+scenario: 硬件家族展示 / 对标美团硬件家族
+goal: "给收钱吧这套硬件出一张家族海报；参考美团的硬件家族呈现，设计上借鉴苹果的留白与产品聚焦。"
+audience: "内部评审 / 对外展示（待确认）"
+platforms: [wide]                 # 按截图推断：横版 16:9，1920×1080
+
+keyMessage: "收钱吧硬件家族：收款、称重、扫码、打印，一套配齐"
+mustHave:
+  - 收钱吧 logo
+  - 8 款官网可获取的硬件产品
+  - 黑黄/深蓝品牌色
+  - 统一的家族视觉
+  - 横版 16:9
+cta: ""
+ctaNote: ""
+
+assets:
+  logo: assets/logo/shouqianba.svg
+  photos:
+    - assets/images/products/sqb-dual-screen-cashier.png
+    - assets/images/products/sqb-scale-lifestyle.png
+    - assets/images/products/sqb-smart-pos.png
+    - assets/images/products/sqb-qr-master.png
+    - assets/images/products/sqb-minibox.png
+    - assets/images/products/sqb-cloud-printer-hi.png
+    - assets/images/products/sqb-speaker.png
+    - assets/images/products/sqb-scanner-gun.png
+  qrSource: ""
+
+tone: "干净、克制、有秩序；参考美团的家族感，借鉴苹果的留白和产品聚焦；品牌色黑黄/深蓝"
+references:
+  liked:
+    - "美团硬件家族（用户提供截图下排）"
+    - "苹果式：少文案、大留白、产品是主角"
+  disliked:
+    - "直接照抄美团"
+    - "设备颜色、角度、比例不统一"
+    - "满屏文案和装饰"
+constraints:
+  - "只使用官网可获取的产品图；部分官网导航图仅 160px"
+  - "设备本身颜色不统一，需要用统一卡片/舞台/品牌黄来统一"
+  - "先做简单版文案，不编造型号参数和卖点"
+  - "产品清单按截图与官网矩阵：收银机、收银称重一体机、智能POS、扫码王5代、小白盒全能王、云打印机P5、收钱音箱、扫码枪"
+  - "截图中的黑色大屏、白色小屏如果是独立型号，待确认后再替换"
+
+successMetric: "老板认可 / 内部评审通过"
+acceptance:
+  - "8 款设备齐全，产品名和图对应"
+  - "logo、品牌色正确"
+  - "所有硬件看起来属于同一个家族"
+  - "标题和文案简单、不吵"
+  - "老板认可“像美团那样统一，但有收钱吧自己的黑黄气质”"
+approval:
+  note: "先看这一版简单方向；确认后再决定是否出第二版或替换高清图"
+
+notes: "需求已由用户补充确认：参考美团、设计上借鉴苹果、文案简单、产品对齐截图。尺寸按截图推断为 16:9 / 1920×1080；产品图来自收钱吧官网公开素材，部分为 160×180 导航图；已用统一卡片与品牌色做归一化处理。"

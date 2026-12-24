@@ -1,0 +1,14 @@
+html[data-theme="shouqianba"] {
+  --bg: #f4f1e8;
+  --bg-soft: #fbf9f2;
+  --ink: #071b37;
+  --muted: #576170;
+  --accent: #ffc106;
+  --accent-2: #f7a900;
+  --accent-3: #0e2a47;
+  --accent-strong: #071b37;
+  --paper: #ffffff;
+  --line: rgba(7, 27, 55, 0.16);
+  --on-accent: #071b37;
+  --on-accent-2: #071b37;
+}

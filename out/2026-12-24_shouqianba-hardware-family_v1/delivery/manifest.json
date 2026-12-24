@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "id": "shouqianba-hardware-family",
+  "title": "收钱吧硬件家族",
+  "posterDate": "2026-12-24",
+  "version": "1",
+  "template": "family",
+  "theme": "shouqianba",
+  "variant": "standard",
+  "brand": "",
+  "generatedAt": "2026-12-24T14:05:21.357Z",
+  "source": "content\\shouqianba\\hardware-family.yaml",
+  "warnings": [],
+  "outputs": {
+    "wide": {
+      "file": "shouqianba-hardware-family-wide.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 264062,
+      "sha256": "098ee6f59e4f271feabdeb20f3776ee5b1c7f1c04ebc3753e3c8133529fb7ffb",
+      "qrDecoded": null,
+      "qrVerified": null,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.5536,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    }
+  },
+  "brief": "brief.yaml",
+  "delivery": {
+    "dir": "delivery",
+    "jpegQuality": 88,
+    "files": [
+      {
+        "format": "wide",
+        "file": "web/shouqianba-hardware-family-wide.jpg",
+        "width": 1920,
+        "height": 1080,
+        "label": "横版 16:9（1920×1080）",
+        "bytes": 216677,
+        "sha256": "eee1b8367dade95f21bdc343ef1d53eee49940b0a2d9ed1fe61d9f380f8bbb07",
+        "source": "shouqianba-hardware-family-wide.png"
+      }
+    ]
+  }
+}

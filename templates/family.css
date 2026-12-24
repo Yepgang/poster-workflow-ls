@@ -1,0 +1,134 @@
+/* Product family / hardware lineup poster (16:9). */
+
+.family {
+  padding: 52px 72px 34px;
+}
+
+.family-top {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.family-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.family-logo {
+  width: auto;
+  height: 46px;
+  max-width: 260px;
+  object-fit: contain;
+}
+
+.family-topnote {
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.family-head {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  margin-top: 20px;
+}
+
+.family-head .eyebrow {
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  font-size: 16px;
+  letter-spacing: 0.18em;
+}
+
+.family-head .title {
+  max-width: 1500px;
+  font-size: 88px;
+  line-height: 1;
+}
+
+.family-head .subtitle {
+  max-width: 1100px;
+  margin-top: 12px;
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.family-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 18px;
+  min-height: 0;
+  margin-top: 26px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--paper);
+  box-shadow: 0 10px 24px rgba(7, 27, 55, 0.06);
+}
+
+.product-image {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.product-image img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 190px;
+  object-fit: contain;
+}
+
+.product-name {
+  flex: 0 0 auto;
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.product-note {
+  flex: 0 0 auto;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.family-foot {
+  flex: 0 0 auto;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}

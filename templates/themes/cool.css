@@ -1,0 +1,14 @@
+html[data-theme="cool"] {
+  --bg: #e8f0ee;
+  --bg-soft: #f6fbfa;
+  --ink: #102a2e;
+  --muted: #587170;
+  --accent: #0f6b6b;
+  --accent-2: #f2b35e;
+  --accent-3: #9dbfb6;
+  --accent-strong: #0f6b6b;
+  --paper: #f8fcfa;
+  --line: rgba(16, 42, 46, 0.16);
+  --on-accent: #f7fbf9;
+  --on-accent-2: #102a2e;
+}

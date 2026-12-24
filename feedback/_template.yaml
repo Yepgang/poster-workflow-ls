@@ -1,0 +1,30 @@
+# ============================================================
+# 老板反馈 / 决策记录
+# 每次老板选了 A/B/C、或否掉一版之后，花 2 分钟记下来。
+# 文件名建议：feedback/<日期>_<id>.yaml
+# 它比“我觉得”更有用：下次可以直接复用已验证的偏好。
+# ============================================================
+
+id: my-poster-feedback
+date: "2026-12-31"
+contentId: my-poster            # 对应的内容 id
+brief: briefs/my-poster.yaml    # 对应的需求卡
+conceptSheet: out/concepts/.../concept-sheet.png
+
+chosen:
+  direction: A                  # A / B / C
+  variant: standard             # 最终采用的版式
+  theme: warm                   # 最终采用的主题
+
+rejected:                       # 被否掉的方向
+  - B
+  - C
+
+bossWords: []                   # 老板原话：["大气一点", "别太花"]
+translatedActions: []           # 翻译成动作：["增加留白，减少标签", "只保留两套颜色"]
+
+outcome: approved               # approved（通过）| revise（再改）| rejected（否掉）
+revisionRounds: 0
+whatWorked: []                  # 哪些处理被认可
+whatToAvoid: []                 # 下次不要再犯
+notes: ""                       # 平台、投放效果、临时限制等

@@ -1,0 +1,44 @@
+id: weekly-note
+project: 本周金句
+posterDate: "2026-12-24"
+requester: 周记
+approver: 周记
+deadline: "2026-12-24"
+
+scenario: 本周金句 / 观点卡片
+goal: 用一句话传递本周的态度，适合朋友圈和群转发
+audience: 朋友圈里的朋友、同事、同行
+platforms:
+  - moments
+  - square
+
+keyMessage: 把日子过成自己喜欢的样子
+mustHave:
+  - 一句话
+  - 落款
+cta: ""
+ctaNote: ""
+
+assets:
+  logo: ""
+  photos: []
+  qrSource: ""
+
+tone: 有力量，但不用太吵
+references:
+  liked: []
+  disliked:
+    - 太说教
+    - 太花
+constraints:
+  - 不需要时间地点
+  - 不要二维码也可以
+  - 标题不能超过 4 行
+
+successMetric: 转发意愿 / 收藏数（主观判断也可）
+acceptance:
+  - 缩略图里能读到主句
+  - 落款清楚
+  - 不显得像广告
+approval:
+  note: 先选字体气质和留白程度，再微调句子

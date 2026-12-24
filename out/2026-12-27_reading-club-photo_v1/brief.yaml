@@ -1,0 +1,49 @@
+id: reading-club
+project: 周末读书会
+posterDate: "2026-12-27"
+requester: 读书会主理人
+approver: 读书会主理人
+deadline: "2026-12-25"
+
+scenario: 周六线下读书会
+goal: 让附近居民知道周六有免费共读，并扫码报名（限 20 人）
+audience: 附近 25–40 岁、对阅读有兴趣的居民
+platforms:
+  - xiaohongshu
+  - moments
+  - square
+
+keyMessage: 把周末还给一本书
+mustHave:
+  - 时间
+  - 地点
+  - 报名二维码
+  - 限 20 人
+  - 免费
+cta: 扫码报名
+ctaNote: 限 20 人 · 免费参加
+
+assets:
+  logo: assets/logo/example-reading.svg
+  photos: []
+  qrSource: https://example.com/reading-club
+
+tone: 温暖、手作感、不过度热闹
+references:
+  liked: []
+  disliked:
+    - 太商业
+    - 太花哨
+    - 信息拥挤
+constraints:
+  - 标题不超过 10 字
+  - 不要堆装饰
+
+successMetric: 扫码报名人数 / 到场人数
+acceptance:
+  - 手机信息流里标题一眼可读
+  - 二维码可扫
+  - 时间地点无误
+  - 20 人限制清楚
+approval:
+  note: 先确认方向，再精修；最终以实际扫码测试为准

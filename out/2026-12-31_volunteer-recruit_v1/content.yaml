@@ -1,0 +1,33 @@
+id: volunteer-recruit
+posterDate: "2026-12-31"
+version: 1
+
+template: notice
+theme: cool
+variant: standard
+brief: briefs/volunteer-recruit.yaml
+formats:
+  - xiaohongshu
+  - moments
+
+brand: 社区青年计划
+topnote: RECRUIT / 2026
+eyebrow: 志愿者招募
+title: "周末，\n一起做点有用的事"
+subtitle: "社区图书馆整理与伴读计划"
+points:
+  - "时间：每周六 14:00–17:00"
+  - "地点：社区图书馆二楼"
+  - "内容：整理书架、陪伴儿童阅读"
+  - "要求：16 岁以上，爱书、有耐心"
+  - "报名：扫码填写表单，3 个工作日内回复"
+datetime: "长期招募 · 每周六"
+location: "社区图书馆二楼"
+cta: "扫码报名"
+ctaNote: "滚动招募中"
+tags:
+  - 志愿者
+  - 伴读
+  - 社区
+qrData: "https://example.com/volunteer"
+footer: 社区青年计划

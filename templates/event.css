@@ -1,0 +1,282 @@
+/* Event / sign-up poster */
+
+.event {
+  padding: 64px;
+}
+
+.event .headline {
+  margin-top: 40px;
+}
+
+.event .title {
+  max-width: 960px;
+  font-size: 136px;
+}
+
+.event .type-art {
+  display: none;
+}
+
+.event .subtitle {
+  margin-top: 22px;
+}
+
+.event .hero {
+  position: relative;
+  flex: 0 1 auto;
+  height: 400px;
+  min-height: 240px;
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--accent);
+}
+
+.event .hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event .hero-art {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+}
+
+.event .hero-art::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: var(--bg);
+  opacity: 0.18;
+}
+
+.event .hero-art::after {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: -80px;
+  width: 280px;
+  height: 280px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+.event .art-word {
+  position: absolute;
+  right: 10px;
+  bottom: -120px;
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 500px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.22;
+  white-space: nowrap;
+}
+
+.event .badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  box-shadow: 0 2px 0 var(--line);
+}
+
+.event .meta {
+  margin-top: 28px;
+}
+
+.event .footer {
+  margin-top: 24px;
+}
+
+/* Type-led variant: no hero panel, the headline becomes the visual. */
+html[data-variant="type"] .event .hero {
+  display: none;
+}
+
+html[data-variant="type"] .event .headline {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  margin-top: 0;
+}
+
+html[data-variant="type"] .event .headline > :not(.type-art) {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-variant="type"] .event .type-art {
+  position: absolute;
+  right: -24px;
+  bottom: -150px;
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 560px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html[data-variant="type"] .event .title {
+  font-size: 176px;
+}
+
+html[data-variant="type"] .event .meta {
+  margin-top: 28px;
+}
+
+html[data-format="moments"][data-variant="type"] .event .type-art {
+  bottom: -190px;
+  font-size: 720px;
+}
+
+html[data-format="moments"][data-variant="type"] .event .title {
+  font-size: 220px;
+}
+
+html[data-format="square"][data-variant="type"] .event .type-art {
+  bottom: -100px;
+  font-size: 380px;
+}
+
+html[data-format="square"][data-variant="type"] .event .title {
+  font-size: 132px;
+}
+
+/* 9:16 - 朋友圈 */
+html[data-format="moments"] .event .headline {
+  margin-top: 56px;
+}
+
+html[data-format="moments"] .event .title {
+  font-size: 184px;
+}
+
+html[data-format="moments"] .event .subtitle {
+  font-size: 36px;
+}
+
+html[data-format="moments"] .event .hero {
+  height: 760px;
+  min-height: 360px;
+}
+
+html[data-format="moments"] .event .art-word {
+  bottom: -160px;
+  font-size: 680px;
+}
+
+/* 1:1 - 群 / 方图 */
+html[data-format="square"] .event {
+  padding: 56px;
+}
+
+html[data-format="square"] .event .headline {
+  margin-top: 28px;
+}
+
+html[data-format="square"] .event .title {
+  font-size: 108px;
+}
+
+html[data-format="square"] .event .eyebrow {
+  margin-bottom: 12px;
+  padding: 8px 16px;
+  font-size: 20px;
+}
+
+html[data-format="square"] .event .subtitle {
+  margin-top: 14px;
+  font-size: 28px;
+}
+
+html[data-format="square"] .event .hero {
+  height: 260px;
+  min-height: 180px;
+  border-radius: 28px;
+}
+
+html[data-format="square"] .event .art-word {
+  bottom: -90px;
+  font-size: 340px;
+}
+
+html[data-format="square"] .event .badge {
+  top: 16px;
+  right: 16px;
+  padding: 10px 14px;
+  font-size: 18px;
+}
+
+html[data-format="square"] .event .meta {
+  gap: 28px;
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+html[data-format="square"] .event .meta-item + .meta-item {
+  padding-left: 24px;
+}
+
+html[data-format="square"] .event .meta-label {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+html[data-format="square"] .event .meta-value {
+  font-size: 26px;
+}
+
+html[data-format="square"] .event .footer {
+  margin-top: 18px;
+}
+
+html[data-format="square"] .event .qr-box {
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 20px;
+}
+
+html[data-format="square"] .event .qr {
+  width: 108px;
+  height: 108px;
+  padding: 4px;
+}
+
+html[data-format="square"] .event .cta {
+  font-size: 24px;
+}
+
+html[data-format="square"] .event .cta-note {
+  font-size: 16px;
+}
+
+html[data-format="square"] .event .tags {
+  gap: 8px;
+}
+
+html[data-format="square"] .event .tag {
+  padding: 9px 13px;
+  font-size: 16px;
+}

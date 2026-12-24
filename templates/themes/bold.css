@@ -1,0 +1,14 @@
+html[data-theme="bold"] {
+  --bg: #f3efe4;
+  --bg-soft: #fbf8f0;
+  --ink: #111111;
+  --muted: #5a5a5a;
+  --accent: #ffd400;
+  --accent-2: #ff5a36;
+  --accent-3: #2f6bff;
+  --accent-strong: #ef522e;
+  --paper: #ffffff;
+  --line: rgba(17, 17, 17, 0.18);
+  --on-accent: #111111;
+  --on-accent-2: #111111;
+}

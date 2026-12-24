@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "id": "volunteer-recruit",
+  "title": "周末，\n一起做点有用的事",
+  "posterDate": "2026-12-31",
+  "version": "1",
+  "template": "notice",
+  "theme": "cool",
+  "variant": "standard",
+  "brand": "社区青年计划",
+  "generatedAt": "2026-12-24T13:54:40.658Z",
+  "source": "content\\examples\\volunteer-recruit.yaml",
+  "warnings": [],
+  "outputs": {
+    "xiaohongshu": {
+      "file": "volunteer-recruit-xiaohongshu.png",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 116751,
+      "sha256": "9556c3649382fb9c868efea04fec95803fbdea4a540b2c77bb46964bdcb8d015",
+      "qrDecoded": "https://example.com/volunteer",
+      "qrVerified": true,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.1373,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    },
+    "moments": {
+      "file": "volunteer-recruit-moments.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 128088,
+      "sha256": "cdec4883a769b0581707685f2cfa0d4211fea6de05cd0aafa49365a4e5a28354",
+      "qrDecoded": "https://example.com/volunteer",
+      "qrVerified": true,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.1062,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    }
+  },
+  "brief": "brief.yaml",
+  "delivery": {
+    "dir": "delivery",
+    "jpegQuality": 88,
+    "files": [
+      {
+        "format": "xiaohongshu",
+        "file": "web/volunteer-recruit-xiaohongshu.jpg",
+        "width": 1080,
+        "height": 1440,
+        "label": "小红书 3:4",
+        "bytes": 200951,
+        "sha256": "cd914c8e6b81f4a1920a1c12b736bdfc0d0f82b39b2eee998939a40f04a631f4",
+        "source": "volunteer-recruit-xiaohongshu.png"
+      },
+      {
+        "format": "moments",
+        "file": "web/volunteer-recruit-moments.jpg",
+        "width": 1080,
+        "height": 1920,
+        "label": "朋友圈 9:16",
+        "bytes": 228639,
+        "sha256": "100a873fb42484c31b3fc76b3493761d5702c1c694aebc698db9f6b0bf23e494",
+        "source": "volunteer-recruit-moments.png"
+      }
+    ]
+  }
+}

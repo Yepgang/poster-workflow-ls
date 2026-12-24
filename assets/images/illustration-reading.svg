@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8DFC0"/>
+      <stop offset="0.55" stop-color="#F2B274"/>
+      <stop offset="1" stop-color="#E88A4F"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9A4A30"/>
+      <stop offset="1" stop-color="#6C2F1E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="800" fill="url(#sky)"/>
+
+  <circle cx="1090" cy="205" r="176" fill="#F7C96A" opacity="0.92"/>
+  <circle cx="1090" cy="205" r="238" fill="none" stroke="#FBE7CB" stroke-width="3" opacity="0.45"/>
+
+  <path d="M0 570 Q350 500 700 555 T1400 530 V800 H0Z" fill="#D87145" opacity="0.42"/>
+  <path d="M0 635 Q360 585 720 620 T1400 600 V800 H0Z" fill="#B65437" opacity="0.55"/>
+  <rect x="0" y="700" width="1400" height="100" fill="url(#table)" opacity="0.72"/>
+
+  <!-- book stack, left -->
+  <g transform="translate(128 500)">
+    <rect x="0" y="126" width="366" height="66" rx="10" fill="#2E1A10"/>
+    <rect x="34" y="62" width="300" height="64" rx="10" fill="#6E8B74"/>
+    <rect x="66" y="0" width="238" height="62" rx="10" fill="#F0B44C"/>
+    <rect x="86" y="18" width="170" height="14" rx="7" fill="#FFF7EB" opacity="0.78"/>
+    <rect x="18" y="146" width="330" height="10" rx="5" fill="#FFF7EB" opacity="0.18"/>
+  </g>
+
+  <!-- open book, center -->
+  <g transform="translate(552 478)">
+    <path d="M0 66 Q132 2 262 52 V254 Q132 204 0 266 Z" fill="#FFF7EB"/>
+    <path d="M262 52 Q392 2 524 66 V266 Q392 204 262 254 Z" fill="#FBEAD2"/>
+    <path d="M262 52 V254" stroke="#D8512B" stroke-width="6" stroke-linecap="round"/>
+    <path d="M46 88 Q140 48 230 80 M46 124 Q140 84 230 116 M46 160 Q140 120 230 152 M46 196 Q140 156 230 188" fill="none" stroke="#D8512B" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+    <path d="M296 80 Q386 48 480 88 M296 116 Q386 84 480 124 M296 152 Q386 120 480 160 M296 188 Q386 156 480 196" fill="none" stroke="#D8512B" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+    <path d="M-18 266 Q130 214 262 262 Q392 214 542 266" fill="none" stroke="#3B2418" stroke-width="5" opacity="0.18"/>
+  </g>
+
+  <!-- cup, right -->
+  <g transform="translate(1052 516)">
+    <path d="M142 82 Q214 82 214 136 Q214 190 142 190" fill="none" stroke="#FFF7EB" stroke-width="20"/>
+    <rect x="0" y="42" width="146" height="156" rx="24" fill="#FFF7EB"/>
+    <ellipse cx="73" cy="42" rx="73" ry="20" fill="#3B2418"/>
+    <path d="M58 22 Q46 -18 68 -48 M92 22 Q80 -18 102 -48" fill="none" stroke="#FFF7EB" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- plant, far right -->
+  <g transform="translate(1230 468)">
+    <rect x="28" y="176" width="116" height="112" rx="18" fill="#A9472C"/>
+    <path d="M86 176 C42 118 20 58 54 -4 C102 54 112 118 86 176 Z" fill="#6E8B74"/>
+    <path d="M86 176 C128 108 172 58 176 -6 C124 44 100 108 86 176 Z" fill="#4F6F5A"/>
+    <path d="M86 176 C86 118 72 72 44 30" fill="none" stroke="#3D5C48" stroke-width="5" opacity="0.5"/>
+  </g>
+
+  <!-- small decorative marks -->
+  <g fill="none" stroke="#FFF7EB" stroke-width="5" stroke-linecap="round" opacity="0.42">
+    <path d="M850 168 L850 202 M833 185 L867 185"/>
+    <path d="M990 428 L990 452 M978 440 L1002 440"/>
+    <path d="M300 250 L300 278 M286 264 L314 264"/>
+  </g>
+</svg>

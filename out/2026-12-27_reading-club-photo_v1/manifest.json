@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "id": "reading-club-photo",
+  "title": "把周末\n还给一本书",
+  "posterDate": "2026-12-27",
+  "version": "1",
+  "template": "event",
+  "theme": "warm",
+  "variant": "standard",
+  "brand": "周末读书会",
+  "generatedAt": "2026-12-24T13:54:35.688Z",
+  "source": "content\\examples\\reading-club-photo.yaml",
+  "warnings": [],
+  "outputs": {
+    "xiaohongshu": {
+      "file": "reading-club-photo-xiaohongshu.png",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 232331,
+      "sha256": "345a0c63f3dd3d0c83a807876b66220a32b549af53800cb33a31a1c6488a06d7",
+      "qrDecoded": "https://example.com/reading-club",
+      "qrVerified": true,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.3558,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    },
+    "moments": {
+      "file": "reading-club-photo-moments.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 318918,
+      "sha256": "3f7850595f8baed78ca2209d526c22e59405e9f03f78e469abd27c3b8e6e573a",
+      "qrDecoded": "https://example.com/reading-club",
+      "qrVerified": true,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.4497,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    }
+  },
+  "brief": "brief.yaml",
+  "delivery": {
+    "dir": "delivery",
+    "jpegQuality": 88,
+    "files": [
+      {
+        "format": "xiaohongshu",
+        "file": "web/reading-club-photo-xiaohongshu.jpg",
+        "width": 1080,
+        "height": 1440,
+        "label": "小红书 3:4",
+        "bytes": 173836,
+        "sha256": "808c998338229518c509ebf4ff9710892ecf1806a253c4163949df47d8f9c2a6",
+        "source": "reading-club-photo-xiaohongshu.png"
+      },
+      {
+        "format": "moments",
+        "file": "web/reading-club-photo-moments.jpg",
+        "width": 1080,
+        "height": 1920,
+        "label": "朋友圈 9:16",
+        "bytes": 206862,
+        "sha256": "4e2c7009d5891d65be80b207678bb0fd784ec3ab9b28e078d37feef7252ccac3",
+        "source": "reading-club-photo-moments.png"
+      }
+    ]
+  }
+}

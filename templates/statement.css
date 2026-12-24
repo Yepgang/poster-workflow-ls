@@ -1,0 +1,232 @@
+/* Statement / quote poster */
+
+.statement {
+  padding: 72px;
+}
+
+.statement .decor {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.statement .decor-1 {
+  top: -240px;
+  right: -220px;
+  width: 620px;
+  height: 620px;
+  background: var(--accent);
+  opacity: 0.16;
+}
+
+.statement .decor-2 {
+  bottom: -140px;
+  left: -180px;
+  width: 420px;
+  height: 420px;
+  border: 3px solid var(--accent-strong);
+  opacity: 0.35;
+}
+
+.statement .statement-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding: 42px 0;
+}
+
+.statement .quote-mark {
+  display: block;
+  height: 145px;
+  color: var(--accent-strong);
+  font-family: var(--font-serif);
+  font-size: 300px;
+  font-weight: 700;
+  line-height: 0.55;
+  opacity: 0.9;
+}
+
+.statement .title {
+  max-width: 920px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 132px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+
+.statement .subtitle {
+  max-width: 760px;
+  margin-top: 36px;
+  font-size: 32px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.statement .body {
+  max-width: 760px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 26px;
+  line-height: 1.6;
+}
+
+.statement .statement-tags {
+  justify-content: flex-start;
+  margin-top: 36px;
+}
+
+.statement .statement-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.statement .signature {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.statement .signature-brand {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+}
+
+.statement .signature-note {
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+}
+
+.statement .qr-box.small {
+  gap: 16px;
+  padding: 12px 18px 12px 12px;
+  border-radius: 20px;
+}
+
+.statement .qr-box.small .qr {
+  width: 96px;
+  height: 96px;
+  padding: 4px;
+}
+
+.statement .qr-box.small .cta {
+  font-size: 24px;
+}
+
+.statement .qr-box.small .cta-note {
+  font-size: 17px;
+}
+
+/* Center-aligned variant. */
+html[data-variant="center"] .statement .statement-body {
+  align-items: center;
+  text-align: center;
+}
+
+html[data-variant="center"] .statement .quote-mark {
+  margin: 0 auto;
+}
+
+html[data-variant="center"] .statement .title {
+  max-width: 100%;
+}
+
+html[data-variant="center"] .statement .subtitle,
+html[data-variant="center"] .statement .body {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+html[data-variant="center"] .statement .statement-tags {
+  justify-content: center;
+}
+
+html[data-variant="center"] .statement .statement-footer {
+  justify-content: center;
+}
+
+/* 9:16 */
+html[data-format="moments"] .statement .title {
+  font-size: 168px;
+}
+
+html[data-format="moments"] .statement .quote-mark {
+  height: 190px;
+  font-size: 380px;
+}
+
+html[data-format="moments"] .statement .statement-body {
+  padding: 64px 0;
+}
+
+html[data-format="moments"] .statement .subtitle {
+  margin-top: 44px;
+  font-size: 36px;
+}
+
+/* 1:1 */
+html[data-format="square"] .statement {
+  padding: 56px;
+}
+
+html[data-format="square"] .statement .statement-body {
+  padding: 20px 0;
+}
+
+html[data-format="square"] .statement .quote-mark {
+  height: 108px;
+  font-size: 220px;
+}
+
+html[data-format="square"] .statement .title {
+  font-size: 96px;
+}
+
+html[data-format="square"] .statement .subtitle {
+  margin-top: 20px;
+  font-size: 24px;
+}
+
+html[data-format="square"] .statement .statement-tags {
+  margin-top: 18px;
+}
+
+html[data-format="square"] .statement .tag {
+  padding: 9px 14px;
+  font-size: 16px;
+}
+
+html[data-format="square"] .statement .signature-brand {
+  font-size: 22px;
+}
+
+html[data-format="square"] .statement .signature-note {
+  font-size: 15px;
+}
+
+html[data-format="square"] .statement .qr-box.small {
+  padding: 9px 14px 9px 9px;
+}
+
+html[data-format="square"] .statement .qr-box.small .qr {
+  width: 72px;
+  height: 72px;
+}
+
+html[data-format="square"] .statement .qr-box.small .cta {
+  font-size: 20px;
+}

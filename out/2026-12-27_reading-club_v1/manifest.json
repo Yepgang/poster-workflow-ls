@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "id": "reading-club",
+  "title": "把周末\n还给一本书",
+  "posterDate": "2026-12-27",
+  "version": "1",
+  "template": "event",
+  "theme": "warm",
+  "variant": "standard",
+  "brand": "周末读书会",
+  "generatedAt": "2026-12-24T13:54:37.746Z",
+  "source": "content\\examples\\reading-club.yaml",
+  "warnings": [],
+  "outputs": {
+    "xiaohongshu": {
+      "file": "reading-club-xiaohongshu.png",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 252612,
+      "sha256": "663d232d3e2f7e1e459e972c72557a32e642cfecf40e863131fb80238d54ab17",
+      "qrDecoded": "https://example.com/reading-club",
+      "qrVerified": true,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.3672,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    },
+    "moments": {
+      "file": "reading-club-moments.png",
+      "width": 1080,
+      "height": 1920,
+      "bytes": 390517,
+      "sha256": "04201f0c040aee7b94e2e658a5cc02e4fcdd34247cbb1e2b669fcbb9333698ba",
+      "qrDecoded": "https://example.com/reading-club",
+      "qrVerified": true,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.469,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    },
+    "square": {
+      "file": "reading-club-square.png",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 189135,
+      "sha256": "c696b024cc21e1d98dbe9315b6f75ce1c8a179476dae5b8692e686d6ee6f79f9",
+      "qrDecoded": "https://example.com/reading-club",
+      "qrVerified": true,
+      "qa": {
+        "dom": {
+          "ran": true,
+          "issues": []
+        },
+        "pixel": {
+          "inkRatio": 0.3189,
+          "bottomSafePixels": 24,
+          "bottomDirtyRatio": 0
+        }
+      }
+    }
+  },
+  "brief": "brief.yaml",
+  "delivery": {
+    "dir": "delivery",
+    "jpegQuality": 88,
+    "files": [
+      {
+        "format": "xiaohongshu",
+        "file": "web/reading-club-xiaohongshu.jpg",
+        "width": 1080,
+        "height": 1440,
+        "label": "小红书 3:4",
+        "bytes": 164964,
+        "sha256": "cd77142b457ce008842cc3c6776fa77eb6fe30c3407d907e67158de4a4a7b027",
+        "source": "reading-club-xiaohongshu.png"
+      },
+      {
+        "format": "moments",
+        "file": "web/reading-club-moments.jpg",
+        "width": 1080,
+        "height": 1920,
+        "label": "朋友圈 9:16",
+        "bytes": 193261,
+        "sha256": "053b66a8739a43ecf4672dfe30a4532dca5273f06a79f540f331bda1df7274da",
+        "source": "reading-club-moments.png"
+      },
+      {
+        "format": "square",
+        "file": "web/reading-club-square.jpg",
+        "width": 1080,
+        "height": 1080,
+        "label": "方图 1:1",
+        "bytes": 125620,
+        "sha256": "0fdf4d1925aacd4e87952b5150f5e574aec5ad90585b6b9814616bb2a0d1d5fd",
+        "source": "reading-club-square.png"
+      }
+    ]
+  }
+}

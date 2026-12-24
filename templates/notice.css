@@ -1,0 +1,206 @@
+/* Notice / recruitment / agenda poster */
+
+.notice {
+  padding: 64px;
+}
+
+.notice .headline {
+  margin-top: 40px;
+}
+
+.notice .title {
+  max-width: 930px;
+  font-size: 124px;
+}
+
+.notice .subtitle {
+  max-width: 780px;
+  margin-top: 18px;
+}
+
+.notice .points {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: auto;
+  border-top: 2px solid var(--line);
+}
+
+.notice .point {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 20px 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.notice .point-no {
+  flex: 0 0 auto;
+  min-width: 58px;
+  color: var(--accent-strong);
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1.05;
+}
+
+.notice .point-text {
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.notice .meta {
+  margin-top: 24px;
+}
+
+.notice .footer {
+  margin-top: 20px;
+}
+
+/* Card variant: each point becomes a card. */
+html[data-variant="cards"] .notice .points {
+  gap: 14px;
+  border-top: none;
+}
+
+html[data-variant="cards"] .notice .point {
+  padding: 18px 22px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 2px 0 var(--line);
+}
+
+html[data-format="moments"][data-variant="cards"] .notice .point {
+  padding: 24px 28px;
+}
+
+html[data-format="square"][data-variant="cards"] .notice .point {
+  padding: 12px 16px;
+}
+
+/* 9:16 */
+html[data-format="moments"] .notice .headline {
+  margin-top: 56px;
+}
+
+html[data-format="moments"] .notice .title {
+  font-size: 156px;
+}
+
+html[data-format="moments"] .notice .subtitle {
+  font-size: 36px;
+}
+
+html[data-format="moments"] .notice .points {
+  padding-top: 48px;
+}
+
+html[data-format="moments"] .notice .point {
+  gap: 28px;
+  padding: 27px 0;
+}
+
+html[data-format="moments"] .notice .point-no {
+  min-width: 68px;
+  font-size: 46px;
+}
+
+html[data-format="moments"] .notice .point-text {
+  font-size: 32px;
+}
+
+/* 1:1 */
+html[data-format="square"] .notice {
+  padding: 56px;
+}
+
+html[data-format="square"] .notice .headline {
+  margin-top: 24px;
+}
+
+html[data-format="square"] .notice .title {
+  font-size: 88px;
+}
+
+html[data-format="square"] .notice .eyebrow {
+  margin-bottom: 12px;
+  padding: 8px 16px;
+  font-size: 20px;
+}
+
+html[data-format="square"] .notice .subtitle {
+  margin-top: 12px;
+  font-size: 24px;
+}
+
+html[data-format="square"] .notice .points {
+  margin-top: 20px;
+}
+
+html[data-format="square"] .notice .point {
+  gap: 16px;
+  padding: 12px 0;
+}
+
+html[data-format="square"] .notice .point-no {
+  min-width: 44px;
+  font-size: 28px;
+}
+
+html[data-format="square"] .notice .point-text {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+html[data-format="square"] .notice .meta {
+  gap: 28px;
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+html[data-format="square"] .notice .meta-item + .meta-item {
+  padding-left: 24px;
+}
+
+html[data-format="square"] .notice .meta-label {
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+html[data-format="square"] .notice .meta-value {
+  font-size: 22px;
+}
+
+html[data-format="square"] .notice .footer {
+  margin-top: 14px;
+}
+
+html[data-format="square"] .notice .qr-box {
+  gap: 14px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 18px;
+}
+
+html[data-format="square"] .notice .qr {
+  width: 88px;
+  height: 88px;
+  padding: 4px;
+}
+
+html[data-format="square"] .notice .cta {
+  font-size: 22px;
+}
+
+html[data-format="square"] .notice .cta-note {
+  font-size: 15px;
+}
+
+html[data-format="square"] .notice .tag {
+  padding: 8px 12px;
+  font-size: 15px;
+}
