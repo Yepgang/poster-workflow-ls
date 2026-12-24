@@ -3,7 +3,8 @@
 > 一句话：**你说需求 → AI 填内容 → 模板渲染 → 自动校验 → 多尺寸交付**。  
 > 目标是把“每次重新排版”变成“每次只换内容”。
 
-**第一次使用，先看 [START_HERE.md](START_HERE.md)。**
+**第一次使用，先看 [START_HERE.md](START_HERE.md)。**  
+**交接给同事：看 [HANDOVER.md](HANDOVER.md)。**
 
 面向线上社媒（朋友圈 / 小红书 / 群）的按需海报生产。第一版已经跑通完整闭环，并且用 4 个示例验证过出图与二维码校验。
 
@@ -54,6 +55,7 @@
 - 出图后的检查清单：看 [docs/checklist.md](docs/checklist.md)
 - 交付前设计评分表：看 [docs/design-review-rubric.md](docs/design-review-rubric.md)
 - 参考研究与参考板：看 [docs/reference-workflow.md](docs/reference-workflow.md)
+- 交接说明和试用建议：看 [HANDOVER.md](HANDOVER.md)
 - 投放尺寸、安全区与交付包：看 [docs/delivery-guide.md](docs/delivery-guide.md)
 - 让 AI/新会话按同样方法接单：看 [docs/assistant-playbook.md](docs/assistant-playbook.md)
 - 给直接读仓库的 Agent：先看 [AGENTS.md](AGENTS.md)
@@ -128,6 +130,7 @@ poster/
 ├─ concept.cmd                双击/拖 YAML：先出 A/B/C 方向稿
 ├─ README.md
 ├─ START_HERE.md              第一次使用先看这页
+├─ HANDOVER.md                交接给同事的说明、话术和试用建议
 ├─ AGENTS.md                  AI/Agent 接单入口
 ├─ NOTICE.md                  使用范围与品牌资产说明
 ├─ THIRD_PARTY_NOTICES.md     第三方库/字体许可
