@@ -9,20 +9,27 @@
 
 **同事只需要对 Agent 说老板的需求；Agent 读 `AGENTS.md`，按仓库流程做 brief、参考研究、A/B/C、出图和复核。** 用户不需要编辑 YAML，也不需要运行命令。
 
-## 接收人先做三步
+## Agent 初始化（同事本人不用做）
+
+**环境由 Agent 负责检查、安装和配置；同事只需要发需求，不需要装 Node/Chrome，也不需要运行命令。**
 
 1. 读根目录的 [AGENTS.md](AGENTS.md)。
-2. 克隆仓库后，第一次运行环境体检：
+2. Agent 检查运行环境：
+   - Node.js 18+；缺失或版本过低时，用当前环境可用的方式安装/配置；
+   - 本机 Chrome 或 Edge；缺失时安装，或用 `POSTER_BROWSER` / `--browser` 指定路径；
+   - 依赖已经 vendored，不需要 `npm install`。
+3. Agent 克隆仓库并跑环境体检：
 
 ```powershell
 git clone https://github.com/Yepgang/poster-workflow-ls.git
 cd poster-workflow-ls
+node render/doctor.mjs
 node render/quickstart.mjs
 ```
 
-需要 Node.js 18+ 和本机 Chrome/Edge；依赖已 vendored，不需要 `npm install`。Windows DSH 里 `node` 不在 PATH 时，见 README 的 Node 路径说明。
+4. 拿一个真实老板需求试跑，按 `docs/assistant-playbook.md` 走完整流程。
 
-3. 拿一个真实老板需求试跑，按 `docs/assistant-playbook.md` 走完整流程。
+Windows DSH 里 `node` 不在 PATH 时，见 README 的 Node 路径说明；如果 Agent 自己都找不到 Node/Chrome，再向同事说明缺什么，而不是让同事先装环境。
 
 ## 当前已经具备
 
@@ -55,7 +62,8 @@ node render/quickstart.mjs
 海报工作流仓库：https://github.com/Yepgang/poster-workflow-ls
 
 请先读仓库根目录的 AGENTS.md，再读 README.md 和 docs/assistant-playbook.md。
-第一次帮我跑 node render/quickstart.mjs 验证环境；之后我直接说老板的需求和素材，你按仓库流程做 brief、参考研究、A/B/C 方向、出图和复核。
+环境检查/安装由你负责：需要 Node.js 18+ 和 Chrome/Edge，缺了你来安装或配置，然后跑 node render/doctor.mjs 和 node render/quickstart.mjs；不要让我装。
+之后我直接说老板的需求和素材，你按仓库流程做 brief、参考研究、A/B/C 方向、出图和复核。
 不要让我编辑 YAML 或运行命令；需要我确认的只有关键信息和 A/B/C 选择。
 ```
 

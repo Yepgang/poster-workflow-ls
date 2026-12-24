@@ -137,7 +137,7 @@ $node = "node"
 & $node render/render.mjs content/examples/reading-club.yaml
 ```
 
-在 Windows DSH 中如果 `node` 不在 PATH，把 `$node` 换成 `"$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"`。不要用会暂停的 `.cmd` 做自动化。
+环境由 Agent 负责：先检查 Node.js 18+ 和 Chrome/Edge；缺失时用当前环境可用的方式安装/配置，再跑 `node render/doctor.mjs`，不要把环境准备推给用户。在 Windows DSH 中如果 `node` 不在 PATH，把 `$node` 换成 `"$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"`。不要用会暂停的 `.cmd` 做自动化。
 
 批量：
 

@@ -28,16 +28,19 @@
 - **归档**：每张海报输出独立文件夹，带 `brief.yaml`、`content.yaml`、`manifest.json`、PNG；`--pack` 再补 RGB JPEG 交付包
 - **交付包**：`delivery/web/*.jpg` + README + 带 sha256 的 manifest，适合直接上传平台
 
-## 环境要求
+## 环境要求（Agent 负责）
 
-- **只查看/使用成品图**：不需要装任何东西，直接打开 `out/` 里的 PNG/JPG。
-- **要重新生成或改图**：需要 Node.js 18+ 和本机 Chrome/Edge；
-- Windows 可直接双击 `poster.cmd` / `concept.cmd`；macOS/Linux 用 `node` 命令；
+- **人只需要发需求**：不需要装 Node/Chrome，也不需要运行命令；
+- **Agent 负责检查、安装和配置**：Node.js 18+、本机 Chrome/Edge；缺失时由 Agent 用当前环境可用方式处理；
+- **只查看/使用成品图**：不需要装任何东西，直接打开 `out/` 里的 PNG/JPG；
+- Windows 操作者可直接双击 `poster.cmd` / `concept.cmd`；macOS/Linux 用 `node` 命令；这些是 Agent/操作者步骤，不是普通用户的步骤；
 - 依赖已经 vendored，不需要 `npm install`；
 - 第一次使用建议跑 `node render/quickstart.mjs`（体检 + 全部示例）；只想验证环境也可以先跑 `node render/doctor.mjs`；
 - 在 Windows DSH 环境中，如果 `node` 不在 PATH，`.cmd` 会自动查找 `%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`；Agent 自动化调用建议直接用这个路径调用 `node`，不要用会在结尾暂停的 `.cmd`。
 
 ## 快速开始
+
+> 下面的命令是给 Agent/操作者的，0 基础用户不需要执行；用户只需要说需求、提供素材、选 A/B/C。
 
 1. **换 logo**：把你的 logo 放进 `assets/logo/`，在内容里写 `logo: assets/logo/你的文件.png`。不写 logo 时，左上角显示 `brand` 文字。
 2. **先写需求卡**：把你的需求发给我，我会整理成 `briefs/<id>.yaml`；你自己填也可以，模板在 `briefs/_template.yaml`。

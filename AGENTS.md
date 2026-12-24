@@ -75,7 +75,7 @@ node render/concept.mjs --help
 node render/review.mjs --help
 ```
 
-需要 Node.js 18+ 和本机 Chrome/Edge；依赖都已 vendored，不需要 `npm install`。`poster.cmd` / `concept.cmd` 是给 Windows 双击用的，自动化调用用 `node`（它们结尾会暂停，不适合 Agent）。
+环境由 Agent 负责：先检查 Node.js 18+ 和本机 Chrome/Edge；缺失时用当前环境可用的方式安装/配置，再跑 `node render/doctor.mjs`。不要把这些环境准备步骤推给用户。依赖都已 vendored，不需要 `npm install`。`poster.cmd` / `concept.cmd` 是给 Windows 双击用的，自动化调用用 `node`（它们结尾会暂停，不适合 Agent）。
 
 如果运行环境是 Windows DSH 且 `node` 不在 PATH，可直接用 DSH 自带路径调用，避免 `.cmd` 暂停：
 
