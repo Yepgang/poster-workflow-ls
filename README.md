@@ -25,11 +25,11 @@
 
 ## 环境要求
 
-- Node.js 18+；
-- 本机 Chrome 或 Edge；
+- **只查看/使用成品图**：不需要装任何东西，直接打开 `out/` 里的 PNG/JPG。
+- **要重新生成或改图**：需要 Node.js 18+ 和本机 Chrome/Edge；
 - Windows 可直接双击 `poster.cmd` / `concept.cmd`；macOS/Linux 用 `node` 命令；
 - 依赖已经 vendored，不需要 `npm install`；
-- 第一次使用建议先跑 `node render/render.mjs --all --strict --pack` 验证本机环境。
+- 第一次使用建议跑 `node render/render.mjs --all --strict --pack` 验证本机环境（这是自检，不是每张海报都必须跑）。
 
 ## 快速开始
 
