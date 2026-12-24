@@ -13,6 +13,7 @@
 7. 收钱吧品牌项目：`docs/brand-shouqianba.md`。
 8. 专业流程覆盖与缺口：`docs/professional-workflow-audit.md`。
 9. 交付前 10 项视觉评分：`docs/design-review-rubric.md`；记录模板 `feedback/_design-review.yaml`。
+10. 参考研究流程：`docs/reference-workflow.md`；模板 `references/_template.yaml`。
 
 ## 仓库能力
 
@@ -21,7 +22,7 @@
 - 主题：`warm`、`cool`、`bold`、`shouqianba`（收钱吧品牌）。
 - 尺寸：`xiaohongshu` 1080×1440、`moments` 1080×1920、`square` 1080×1080、`wide` 1920×1080。
 - `family` 模板使用 `wide` 横版和 `products` 数组（≤ 8 款，每项含 `name` + `image`）；版式变体：`standard`（4×2）、`hero`（前 2 款放大 + 其余 6 款）、`lineup`（8 款一字排开）。
-- `out/` 里是已验证的示例和实战案例；`briefs/` 是需求卡；`feedback/` 是偏好/决策记录。
+- `out/` 里是已验证的示例和实战案例；`briefs/` 是需求卡；`references/` 是参考研究；`feedback/` 是偏好/决策记录。
 
 ## 收钱吧项目默认值
 
@@ -35,7 +36,7 @@
 
 1. 读需求：提取目标、受众、发布位置、核心信息、必须出现的信息、行动入口、素材、感觉。
 2. 缺件：只问真正阻塞出图的问题，一次最多 2 个。不要编造时间、地点、价格、名额、链接、联系人、产品参数。
-3. 需求卡：写 `briefs/<id>.yaml`（Brief v2，模板 `briefs/_template.yaml`）；内容里用 `brief:` 引用它。先补齐 `strategy`：商业问题、可衡量目标、受众洞察、核心主张、支持证据、品牌语气、合规声明。不要把“觉得好看”当策略。
+3. 参考研究 + 需求卡：先用可用的搜索/浏览工具找 3–6 个参考，写 `references/<id>.yaml`，运行 `node render/reference.mjs references/<id>.yaml`（需要页面截图可加 `--capture`）；再把结论写进 `briefs/<id>.yaml`（Brief v2，模板 `briefs/_template.yaml`），内容里用 `brief:` 引用它。先补齐 `strategy`：商业问题、可衡量目标、受众洞察、核心主张、创意概念、支持证据、品牌语气、合规声明；把 `referenceBoard` 指向参考 YAML。不要把“觉得好看”当策略，不要把参考图当成品。
 4. 做决策：按 `docs/workflow.md` 选模板/主题/尺寸。产品家族用 `family` + `wide`。
 5. 写内容：写到 `content/<场景>/<id>.yaml`，不要写到 `out/`；`out/` 是产物。
 6. 方向稿（可选）：对 `event` / `notice` / `statement` / `family` 都可先跑 `node render/concept.mjs content/...` 出 A/B/C；`family` 用 `wide`。
@@ -51,6 +52,9 @@
 # 环境体检 / 一键体检 + 全部示例
 node render/doctor.mjs
 node render/quickstart.mjs
+
+# 参考研究板（可选 --capture 截图第三方页面）
+node render/reference.mjs references/shouqianba-hardware.yaml
 
 # 最终出图 + 交付包
 node render/render.mjs content/shouqianba/hardware-family.yaml --strict --pack
@@ -88,6 +92,7 @@ $node = "$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\nod
 - 没有看图不要说“已完成”；至少看每个尺寸的最终图，或最容易溢出的尺寸 + 缩略图。
 - 不要编造活动信息、品牌参数、产品卖点；不确定就问或留空。
 - logo、产品图等品牌资产只用官方来源；不要用 AI 生成的 logo/产品照片。
+- 参考图只用于方向判断；不要直接复制第三方版式、图片或文案；采用前确认授权。
 - `family` 建议 8 款以内；`hero` / `lineup` 按 8 款设计，少于 8 款会留空；`wide` 目前只用于 `family`。
 - 只做线上/屏幕图；印刷 CMYK、出血、300dpi 尚未支持。
 - 不要提交/公开内部聊天截图、个人姓名或未授权素材；`assets/references/` 是本地参考，不发布。

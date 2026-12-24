@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="{{baseHref}}">
+  <title>{{title}} · 参考研究</title>
+  <link rel="stylesheet" href="templates/base.css">
+  <link rel="stylesheet" href="templates/reference-board.css">
+</head>
+<body style="height: {{sheetHeight}}px">
+  <main class="ref-sheet" style="height: {{sheetHeight}}px">
+    <header class="ref-head">
+      <div class="ref-head-main">
+        <p class="ref-kicker">REFERENCE BOARD / 参考研究</p>
+        <h1>{{title}}</h1>
+        <p class="ref-purpose">{{purpose}}</p>
+        {{#query}}<p class="ref-query">检索：{{query}}</p>{{/query}}
+      </div>
+      <div class="ref-meta">{{date}}<br>{{itemCount}} 个参考</div>
+    </header>
+
+    <section class="ref-grid">
+      {{#items}}
+      <article class="ref-card">
+        <div class="ref-media">
+          {{#image}}<img src="{{image}}" alt="{{label}}">{{/image}}
+          {{^image}}
+          <div class="ref-placeholder">
+            <span>{{role}}</span>
+            <strong>{{label}}</strong>
+            <em>未附本地图片，点原链接查看</em>
+          </div>
+          {{/image}}
+        </div>
+        <div class="ref-body">
+          <div class="ref-title-row">
+            <h2>{{label}}</h2>
+            {{#role}}<span class="ref-role">{{role}}</span>{{/role}}
+          </div>
+          <p class="ref-source">{{#source}}{{source}} · {{/source}}<a href="{{url}}" target="_blank">{{url}}</a></p>
+          {{#borrow}}<p class="ref-note"><b>借鉴</b>{{borrow}}</p>{{/borrow}}
+          {{#avoid}}<p class="ref-note ref-avoid"><b>避免</b>{{avoid}}</p>{{/avoid}}
+          {{#note}}<p class="ref-note ref-note-soft">{{note}}</p>{{/note}}
+        </div>
+      </article>
+      {{/items}}
+    </section>
+
+    <footer class="ref-footer">{{footer}}</footer>
+  </main>
+</body>
+</html>

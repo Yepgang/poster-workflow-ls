@@ -30,6 +30,7 @@ references:
   disliked:
     - 太说教
     - 太花
+referenceBoard: ""
 constraints:
   - 不需要时间地点
   - 不要二维码也可以
@@ -40,6 +41,7 @@ strategy:
   objective: 让朋友/同事愿意转发或收藏
   audienceInsight: 碎片时间看到一句有共鸣的话，愿意停下来
   proposition: 把日子过成自己喜欢的样子
+  creativeConcept: 一页安静的手记：让一句话被放在大片留白里。
   reasonsToBelieve:
     - 一句话 + 落款，轻量、不推销
   offer: "—"

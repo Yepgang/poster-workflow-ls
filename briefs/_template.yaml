@@ -32,6 +32,7 @@ tone: ""                       # 感觉：温暖/清冷/高对比/正式/活泼.
 references:
   liked: []                    # 喜欢、可借鉴的参考（链接或描述）
   disliked: []                 # 不要做成什么样的参考
+referenceBoard: ""             # 可选：references/<id>.yaml；给 Agent/老板看的方向参考板
 constraints: []                # 老板明确不要/不能改的限制
 
 # ---------- 商业策略（Brief v2）----------
@@ -41,6 +42,7 @@ strategy:
   objective: ""                # 可衡量目标：报名/到场/扫码/线索...
   audienceInsight: ""          # 受众现在怎么想、为什么还没行动
   proposition: ""              # 一句话核心主张（比 keyMessage 更策略）
+  creativeConcept: ""          # 一句话创意概念/视觉隐喻（不是 slogan；给方向稿用）
   reasonsToBelieve: []         # 支持主张的证据/事实：数据、资质、案例、产品事实
   offer: ""                    # 价格、优惠、名额、截止时间等
   competitorContext: ""        # 竞品/替代方案在说什么

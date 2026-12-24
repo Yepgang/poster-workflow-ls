@@ -58,7 +58,7 @@
 
 ## Agent 的固定动作
 
-1. 先看 `review-auto.md`（由 `node render/review.mjs content/xxx.yaml` 生成），处理机械问题。
+1. 先看 `review-auto.md`（由 `node render/review.mjs content/xxx.yaml` 生成）和参考板（如果有），处理机械问题与方向偏差。
 2. 打开最终 PNG 和 `delivery/web/` 的 JPG，逐项打 0/1/2 分。
 3. 把分数、硬伤和建议写到 `feedback/design-review-<id>.yaml`（模板：`feedback/_design-review.yaml`）。
 4. 总分低于 16，或出现硬性否决项：先改，不要交付。

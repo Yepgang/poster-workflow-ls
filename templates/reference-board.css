@@ -1,0 +1,216 @@
+/* Reference board: research cards, not a finished poster. */
+
+html,
+body {
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+body {
+  width: 1600px;
+  background: #f4e9da;
+  color: #241a12;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ref-sheet {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 1600px;
+  padding: 48px 60px 30px;
+}
+
+.ref-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #d9cbb8;
+}
+
+.ref-kicker {
+  margin: 0 0 10px;
+  color: #d8512b;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.ref-head h1 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.ref-purpose {
+  max-width: 1160px;
+  margin: 12px 0 0;
+  color: #5a4a3e;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.ref-query {
+  margin: 8px 0 0;
+  color: #7a6a5b;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.ref-meta {
+  flex: 0 0 auto;
+  color: #d8512b;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 22px;
+}
+
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  height: 420px;
+  overflow: hidden;
+  border: 1px solid #d9cbb8;
+  border-radius: 20px;
+  background: #fffaf2;
+  box-shadow: 0 10px 24px rgba(36, 26, 18, 0.06);
+}
+
+.ref-media {
+  display: flex;
+  flex: 0 0 190px;
+  align-items: center;
+  justify-content: center;
+  height: 190px;
+  overflow: hidden;
+  background: #e7dccd;
+}
+
+.ref-media img {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.ref-placeholder {
+  padding: 22px 30px;
+  color: #5a4a3e;
+  text-align: center;
+}
+
+.ref-placeholder span {
+  display: block;
+  margin-bottom: 6px;
+  color: #d8512b;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.ref-placeholder strong {
+  display: block;
+  color: #241a12;
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+.ref-placeholder em {
+  display: block;
+  margin-top: 8px;
+  color: #7a6a5b;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.ref-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 20px 16px;
+}
+
+.ref-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ref-title-row h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ref-role {
+  flex: 0 0 auto;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #d8512b;
+  color: #fff7eb;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ref-source {
+  margin: 6px 0 0;
+  color: #7a6a5b;
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ref-source a {
+  color: #7a6a5b;
+  text-decoration: none;
+}
+
+.ref-note {
+  margin: 8px 0 0;
+  color: #3a2e25;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.ref-note b {
+  margin-right: 7px;
+  color: #d8512b;
+}
+
+.ref-note-soft {
+  color: #6d5b4d;
+}
+
+.ref-avoid b {
+  color: #7a6a5b;
+}
+
+.ref-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px solid #d9cbb8;
+  color: #7a6a5b;
+  font-size: 16px;
+  line-height: 1.4;
+}

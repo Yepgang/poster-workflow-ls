@@ -42,6 +42,7 @@ references:
     - "直接照抄美团"
     - "设备颜色、角度、比例不统一"
     - "满屏文案和装饰"
+referenceBoard: references/shouqianba-hardware.yaml
 constraints:
   - "只使用官网可获取的产品图；部分官网导航图仅 160px"
   - "设备本身颜色不统一，需要用统一卡片/舞台/品牌黄来统一"
@@ -54,6 +55,7 @@ strategy:
   objective: "让老板/内部评审认可这套硬件的统一视觉，并可用于后续对外物料。"
   audienceInsight: "内部评审先看是否统一、有品牌感；客户/门店关心能否一套配齐（待确认）。"
   proposition: "收钱吧硬件家族：收款、称重、扫码、打印，一套配齐。"
+  creativeConcept: "硬件家族阅兵：8 款设备排成一条黄色家族带，像一支随时出场的队伍；借鉴美团矩阵和 Apple 产品页的秩序感。"
   reasonsToBelieve:
     - "8 款官网公开产品覆盖收银、称重、扫码、打印、播报"
     - "统一黑黄品牌色"

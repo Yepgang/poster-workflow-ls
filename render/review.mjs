@@ -188,6 +188,7 @@ function briefReport(content, errors, warnings) {
     [['strategy', 'objective'], '可衡量目标'],
     [['strategy', 'audienceInsight'], '受众洞察'],
     [['strategy', 'proposition'], '核心主张'],
+    [['strategy', 'creativeConcept'], '创意概念'],
     [['strategy', 'reasonsToBelieve'], '支持证据'],
     [['strategy', 'brandVoice', 'use'], '品牌语气（用）'],
     [['strategy', 'brandVoice', 'avoid'], '品牌语气（避免）'],
@@ -206,7 +207,24 @@ function briefReport(content, errors, warnings) {
   for (const label of missingCore) warnings.push(`brief 还缺商业策略字段：${label}`);
   for (const label of missingBasics) warnings.push(`brief 还缺基础字段：${label}`);
 
-  return { exists: true, missingCore, missingBasics, file: briefFile, brief };
+  const referenceBoard = get(brief, ['referenceBoard']);
+  if (!isEmpty(referenceBoard)) {
+    const boardFile = path.isAbsolute(referenceBoard)
+      ? referenceBoard
+      : path.join(ROOT, referenceBoard);
+    if (!fs.existsSync(boardFile)) {
+      errors.push(`brief 引用的参考板不存在: ${referenceBoard}`);
+    }
+  }
+
+  return {
+    exists: true,
+    missingCore,
+    missingBasics,
+    file: briefFile,
+    brief,
+    referenceBoard: !isEmpty(referenceBoard) ? String(referenceBoard) : '',
+  };
 }
 
 function assetReport(content, warnings) {
@@ -322,6 +340,7 @@ function writeReview({ content, briefInfo, outInfo, errors, warnings, status, ou
   lines.push('|---|---|');
   lines.push(`| brief v2 商业策略 | ${briefInfo.exists ? (briefInfo.missingCore.length ? `缺 ${briefInfo.missingCore.join('、')}` : '已补齐') : '未提供'} |`);
   lines.push(`| brief 基础字段 | ${briefInfo.exists ? (briefInfo.missingBasics.length ? `缺 ${briefInfo.missingBasics.join('、')}` : '完整') : '未提供'} |`);
+  lines.push(`| 参考板 | ${briefInfo.referenceBoard ? '已提供' : '未提供'} |`);
   lines.push(`| 成品与 manifest | ${outInfo.manifest ? '存在' : '缺失'} |`);
   lines.push(`| manifest 警告 | ${outInfo.manifest ? (outInfo.manifest.warnings || []).length : '-'} |`);
   lines.push(`| 交付包 | ${outInfo.outDir && fs.existsSync(path.join(outInfo.outDir, 'delivery', 'web')) ? '存在' : '未生成'} |`);

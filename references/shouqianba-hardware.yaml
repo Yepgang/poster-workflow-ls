@@ -1,0 +1,45 @@
+# 收钱吧硬件家族参考研究
+# 只记录公开可查的来源、借鉴点和避免点；图片是否可用需另行确认。
+id: shouqianba-hardware
+title: "收钱吧硬件家族参考研究"
+date: "2026-12-24"
+version: 1
+purpose: "参考美团硬件矩阵的家族化与 Apple 产品页的秩序感，保留收钱吧黑黄识别；只借方法，不抄版式。"
+query: "美团收银产品中心 / 美团开放平台硬件 / Apple Mac 产品页 / 收钱吧官网硬件"
+
+items:
+  - label: "美团收银产品中心"
+    role: "竞品"
+    source: "美团餐饮系统"
+    url: "https://rms.meituan.com/hardware"
+    image: ""
+    borrow: "家族化产品命名、统一产品矩阵、收银/称重/打印一体的分类表达"
+    avoid: "照抄美团版式、型号命名和文案；不要把别家的视觉误当成收钱吧的品牌"
+    note: "看它的硬件产品中心如何把多个形态放进同一套视觉语言。"
+
+  - label: "美团开放平台硬件"
+    role: "竞品"
+    source: "美团开放平台"
+    url: "https://developer.meituan.com/hardware/shouyin"
+    image: ""
+    borrow: "硬件矩阵的清晰分类：收银机、称重一体机、扫码盒、打印机"
+    avoid: "把开放平台的规格表直接搬进海报；海报不是参数手册"
+    note: "用于确认“家族/矩阵”的信息组织，不是用于抄图。"
+
+  - label: "Apple Mac 产品页"
+    role: "风格"
+    source: "Apple"
+    url: "https://www.apple.com/mac/"
+    image: ""
+    borrow: "大留白、单一视觉焦点、统一产品摄影、克制的文字"
+    avoid: "Apple 的超长页面节奏和高端定价语境不适合直接搬到 16:9 横幅"
+    note: "只借“秩序感和产品主角”，不借品牌气质。"
+
+  - label: "收钱吧官网硬件"
+    role: "品牌"
+    source: "收钱吧"
+    url: "https://www.shouqianba.com/hardware/smart-cashier-system"
+    image: "assets/images/products/sqb-dual-screen-cashier.png"
+    borrow: "黑黄品牌识别、真实产品图、官方产品名"
+    avoid: "官网导航缩略图直接放大用于印刷；产品名/型号以官方或内部为准"
+    note: "官网还有硬件矩阵和零售方案页，可继续补充链接。"

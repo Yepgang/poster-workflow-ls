@@ -1,6 +1,7 @@
 # Local/temporary render work
 out/.work/
 out/concepts/
+out/references/
 out/**/review-auto.md
 assets/references/
 

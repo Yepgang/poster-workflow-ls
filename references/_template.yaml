@@ -1,0 +1,29 @@
+# ============================================================
+# 参考研究板 / Reference Board
+# 先找参考，再定创意；不要直接照抄。
+# 保存为 references/<id>.yaml，在 brief 里写：
+#   referenceBoard: references/<id>.yaml
+# 生成：
+#   node render/reference.mjs references/<id>.yaml
+#
+# 图片可以本地可选：把截图/授权图片放 assets/references/<id>/，
+# 在 image 写相对路径；没有图片时，板子会显示链接卡。
+# 第三方图片默认不要提交到 Git，采用前先确认授权。
+# ============================================================
+
+id: my-reference
+title: "参考研究：..."
+date: "2026-12-31"
+version: 1
+purpose: "找方向，不找模板；只借方法，不抄版式"
+query: "检索关键词 / 来源"
+
+items:
+  - label: "参考 1"
+    role: "竞品 / 风格 / 品牌 / 品类"
+    source: "来源名称"
+    url: "https://example.com/"
+    image: ""                 # 可选：assets/references/my-reference/xxx.png
+    borrow: "值得借鉴的 1–2 个方法"
+    avoid: "不要照抄的部分"
+    note: ""

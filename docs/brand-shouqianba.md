@@ -62,3 +62,4 @@ Logo 来源：收钱吧官网 <https://www.shouqianba.com/> 使用的官方 SVG�
 - 官网导航只有 160×180 的产品缩略图；本次已从官网解决方案页补到收银机、称重一体机、小白盒、云打印机、扫码枪的高清图，但智能POS、扫码王5代、收钱音箱仍只有缩略图。正式印刷/大幅面建议补内部高清图。
 - 高清素材需求清单：[docs/asset-request-shouqianba-hardware.md](asset-request-shouqianba-hardware.md)。
 - 硬件家族方向稿：`node render/concept.mjs content/shouqianba/hardware-family.yaml` 可出标准目录 / 双主角 / 家族阅兵三个 16:9 方向。
+- 参考研究：`references/shouqianba-hardware.yaml`；运行 `node render/reference.mjs references/shouqianba-hardware.yaml`（加 `--capture` 可截取第三方页面顶部）。

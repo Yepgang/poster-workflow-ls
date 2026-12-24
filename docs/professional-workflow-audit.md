@@ -20,8 +20,8 @@ brief → 研究与参考 → 内容/信息层级 → 概念方向 → 视觉系
 | 阶段 | 专业设计师的典型动作 | 本仓库对应 | 覆盖 |
 |---|---|---|---|
 | 接单 | 问目的、受众、平台、核心信息、必含项、截止时间 | `briefs/` + `docs/wish-guide.md` + `AGENTS.md` | 强 |
-| 研究/参考 | 找同类、看文化语境、整理 moodboard | `docs/community-references.md`、`docs/brand-shouqianba.md`；无自动抓图/自动 moodboard | 部分 |
-| 策略 | 一句话核心信息、信息优先级 | Brief v2 `strategy` 字段（商业问题/目标/洞察/主张/证据/语气/合规）+ `docs/workflow.md` | 中→强 |
+| 研究/参考 | 找同类、看文化语境、整理 moodboard | `references/` + `render/reference.mjs` 参考板（可选 `--capture` 截图）+ `docs/reference-workflow.md`；检索仍由 Agent 的搜索/浏览工具完成 | 中 |
+| 策略 | 一句话核心信息、信息优先级 | Brief v2 `strategy` 字段（商业问题/目标/洞察/主张/创意概念/证据/语气/合规）+ `docs/workflow.md` | 中→强 |
 | 内容 | 删改文案、核对事实、处理二维码/时间地点 | `content/` YAML；自动查占位符/广告法；人工核对事实 | 强 |
 | 概念 | 2–3 个不同方向，先低精度再精修 | `render/concept.mjs`（A/B/C）覆盖 event/notice/statement/family；family 有 standard/hero/lineup；仍是模板内变体，不是自由原创概念 | 中 |
 | 视觉系统 | 网格、字体、色彩、图像、焦点、留白 | `templates/` + `themes/` + 品牌主题 + `design-spec.md` | 强 |
@@ -40,12 +40,14 @@ brief → 研究与参考 → 内容/信息层级 → 概念方向 → 视觉系
 - 广告法绝对化用语和 TODO/占位符提示；
 - 多尺寸导出、JPEG 交付包、manifest + sha256；
 - 方向稿 A/B/C（已覆盖全部 4 个模板）；
+- 参考研究板生成（YAML → 参考板；`--capture` 自动截页面顶部）；
 - 产品卡片/版式变体；
 - brief v2 策略字段完整性、产品/配图分辨率、交付包完整性（`review.mjs`）。
 
 必须人工或由 Agent 判断：
 
 - 老板到底要什么、哪句话是核心信息；
+- 参考图的选择、来源与授权确认；
 - 2–3 个方向的选择与取舍；
 - 错别字、事实真假、品牌语气；
 - 平台安全区/实际扫码；
@@ -54,7 +56,7 @@ brief → 研究与参考 → 内容/信息层级 → 概念方向 → 视觉系
 
 ## 当前明确的缺口
 
-1. 没有自动的参考图搜索/moodboard（社区参考只做了文档记录）；
+1. 没有内置图片搜索 API；参考检索依赖 Agent 的搜索/浏览工具，`--capture` 只截页面顶部，版权/授权仍需人工确认；
 2. 没有浏览器内可编辑 HTML、场景推荐、完整平台信息流模拟；
 3. 没有印刷流程（CMYK、出血、300dpi、PDF/X）；
 4. 没有投放后的数据回收与自动学习（`feedback/` 需要人/Agent 主动写）；

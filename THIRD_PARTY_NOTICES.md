@@ -38,4 +38,4 @@ The 收钱吧 logo (`assets/logo/shouqianba.svg`), product photographs (`assets/
 
 ## Reference material
 
-`assets/references/` is intentionally ignored by Git. It contains local reference crops from a chat screenshot and is not part of the shared repository.
+`assets/references/` is intentionally ignored by Git. It may contain local reference crops or page screenshots used for internal direction research. These files are not part of the shared repository; confirm rights before using or redistributing any of them.

@@ -88,8 +88,9 @@ manifest 的字段参考了 duduhaibao 的思路，但按本项目的目录结�
 在上述借鉴之外，本项目又补齐了专业流程里的“判断层”和“反馈层”：
 
 - `briefs/`：需求卡，先定目标/受众/验收标准，再进内容；
-- `render/concept.mjs`：同一内容出 A/B/C 三个方向，带预览对比板（手机 360px / family 16:9）；
-- 版式变体：event/type、notice/cards、statement/center；
+- `references/` + `render/reference.mjs`：参考研究板，记录竞品/风格/品牌参考的“借鉴/避免”，可选 `--capture` 截图；
+- `render/concept.mjs`：同一内容出 A/B/C 三个方向，带预览对比板（手机 360px / family 16:9）；`family` 支持标准目录/双主角/家族阅兵；
+- 版式变体：event/type、notice/cards、statement/center、family/hero、family/lineup；
 - `feedback/` 与 `docs/feedback-lexicon.md`：记录老板选择，把“大气/高级/太满”等原话翻译成设计动作。
 
 这些不是从上面项目照搬的代码，而是把它们的 QA/预览思路和本项目的模板系统组合后的流程层扩展。

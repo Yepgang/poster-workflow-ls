@@ -66,6 +66,12 @@ const missingTemplates = templates.filter(
 );
 check('模板', missingTemplates.length === 0, missingTemplates.length ? `缺少 ${missingTemplates.join(', ')}` : templates.join(' / '));
 
+const refTemplates = ['reference-board.html', 'reference-board.css'];
+const missingRefTemplates = refTemplates.filter(
+  (name) => !fs.existsSync(path.join(ROOT, 'templates', name))
+);
+check('参考板模板', missingRefTemplates.length === 0, missingRefTemplates.length ? `缺少 ${missingRefTemplates.join(', ')}` : refTemplates.join(' / '));
+
 const contentFiles = [];
 function walk(dir) {
   if (!fs.existsSync(dir)) return;

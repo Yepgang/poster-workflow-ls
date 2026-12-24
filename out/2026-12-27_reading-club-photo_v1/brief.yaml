@@ -35,6 +35,7 @@ references:
     - 太商业
     - 太花哨
     - 信息拥挤
+referenceBoard: ""
 constraints:
   - 标题不超过 10 字
   - 不要堆装饰
@@ -44,6 +45,7 @@ strategy:
   objective: 让 20 位附近居民扫码报名并到场
   audienceInsight: 周末想参加低门槛活动，但怕被推销、怕信息不清、怕去了尴尬
   proposition: 把周末还给一本书：免费、限 20 人的线下共读
+  creativeConcept: 一张像手写便签的阅读邀请：把一句话放在纸面中心，留出呼吸感。
   reasonsToBelieve:
     - 免费参加
     - 限 20 人，小而专注

@@ -6,17 +6,18 @@
 
 1. **读需求**：提取主题、平台、时间、地点、报名入口、素材、感觉。
 2. **判断缺件**：只问真正阻塞出图的信息，一次最多 2 个问题。
-3. **写需求卡（Brief v2）**：把目标、受众、商业问题、受众洞察、核心主张、支持证据、品牌语气、合规声明、验收标准写到 `briefs/<id>.yaml`；让用户确认关键项。
-4. **做决策**：选模板、主题、尺寸（见下方决策表）。
-5. **写内容草稿**：复制 `content/_template.yaml`，写到 `content/<场景>/<id>.yaml`，并引用 `brief`。
-6. **先出方向稿**：运行 `render/concept.mjs`，给 A/B/C 三个方向；手机尺寸用 360px 预览，`family` 用 16:9 横版预览。
-7. **让老板选方向**：用户/老板选定 A/B/C 后，把 `variant` / `theme` 写回内容。
-8. **精修**：按选定方向和反馈改内容；改版时 `version` +1。
-9. **渲染**：运行 `render/render.mjs`；正式出稿建议 `--strict --pack`。
-10. **机械复核**：运行 `render/review.mjs content/... --strict`，处理 `review-auto.md` 中的 brief/资产/交付问题。
-11. **看图与视觉评分**：打开每个成品 PNG 检查；有 `--pack` 时再看 `delivery/web/` 的 JPEG；按 `docs/design-review-rubric.md` 的 10 项打 0/1/2 分，写到 `feedback/design-review-<id>.yaml`。低于 16 分或有硬伤：先改，不交付。
-12. **交付**：给 PNG/JPG 路径、尺寸、复核总分、警告和仍需人工确认的点。
-13. **记录反馈**：把老板原话、改动动作和结果写到 `feedback/`，更新偏好档。
+3. **参考研究**：用当前环境可用的搜索/浏览工具找 3–6 个参考，写 `references/<id>.yaml`，运行 `node render/reference.mjs references/<id>.yaml`（需要页面截图可加 `--capture`）。结论写进 brief 的 `references`、`strategy.creativeConcept` 和 `referenceBoard`。
+4. **写需求卡（Brief v2）**：把目标、受众、商业问题、受众洞察、核心主张、创意概念、支持证据、品牌语气、合规声明、验收标准写到 `briefs/<id>.yaml`；让用户确认关键项。
+5. **做决策**：选模板、主题、尺寸（见下方决策表）。
+6. **写内容草稿**：复制 `content/_template.yaml`，写到 `content/<场景>/<id>.yaml`，并引用 `brief`。
+7. **先出方向稿**：运行 `render/concept.mjs`，给 A/B/C 三个方向；手机尺寸用 360px 预览，`family` 用 16:9 横版预览。
+8. **让老板选方向**：用户/老板选定 A/B/C 后，把 `variant` / `theme` 写回内容。
+9. **精修**：按选定方向和反馈改内容；改版时 `version` +1。
+10. **渲染**：运行 `render/render.mjs`；正式出稿建议 `--strict --pack`。
+11. **机械复核**：运行 `render/review.mjs content/... --strict`，处理 `review-auto.md` 中的 brief/资产/交付问题。
+12. **看图与视觉评分**：打开每个成品 PNG 检查；有 `--pack` 时再看 `delivery/web/` 的 JPEG；按 `docs/design-review-rubric.md` 的 10 项打 0/1/2 分，写到 `feedback/design-review-<id>.yaml`。低于 16 分或有硬伤：先改，不交付。
+13. **交付**：给 PNG/JPG 路径、尺寸、复核总分、警告和仍需人工确认的点。
+14. **记录反馈**：把老板原话、改动动作和结果写到 `feedback/`，更新偏好档。
 
 ## 缺件规则
 
@@ -49,7 +50,8 @@
 - 必须出现的信息（时间、地点、二维码、logo 等）；
 - 老板明确不要什么；
 - 验收标准（怎样算过）；
-- **商业策略 `strategy`**：businessProblem、objective、audienceInsight、proposition、reasonsToBelieve、brandVoice（use/avoid）、legal（requiredDisclaimers/claimsToVerify）。
+- **商业策略 `strategy`**：businessProblem、objective、audienceInsight、proposition、creativeConcept、reasonsToBelieve、brandVoice（use/avoid）、legal（requiredDisclaimers/claimsToVerify）；
+- **参考板 `referenceBoard`**：可选，指向 `references/<id>.yaml`；先看参考，再出方向。
 
 规则：
 
@@ -58,6 +60,7 @@
 - 在内容 YAML 里写 `brief: briefs/<id>.yaml`，渲染时会把 brief 一起归档。
 - 需求卡决定“做什么、给谁看、怎样算对”，不决定字体和像素。
 - 缺 `strategy` 或字段写“待确认”的，`review.mjs` 会标成 NEEDS REVISION；不要假装策略已经清楚。
+- 参考板只借方法，不复制版式/图片/文案；第三方图片默认不提交，采用前确认授权。
 - 不要把“老板说的第一句话”直接当策略；先问商业目标、受众洞察和证据，再写主张。
 
 ## 模板决策
@@ -166,6 +169,15 @@ $node = "node"
 ```powershell
 & $node render/review.mjs content/xxx.yaml --strict
 ```
+
+参考研究板：
+
+```powershell
+& $node render/reference.mjs references/xxx.yaml
+& $node render/reference.mjs references/xxx.yaml --capture
+```
+
+`--capture` 的截图存到 `assets/references/`，默认不提交；参考只用于方向判断。
 
 新环境先体检 / 一键跑全部示例：
 

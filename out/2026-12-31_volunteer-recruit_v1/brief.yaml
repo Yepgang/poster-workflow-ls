@@ -33,6 +33,7 @@ references:
   disliked:
     - 太煽情
     - 像公益募捐
+referenceBoard: ""
 constraints:
   - 不出现具体人名
   - 不承诺志愿服务证书
@@ -42,6 +43,7 @@ strategy:
   objective: 收到有效报名表单（目标数量待社区确认）
   audienceInsight: 居民愿意做有用的事，但担心时间投入、门槛和“到底要干什么”
   proposition: 每周六下午，一起做点有用的事
+  creativeConcept: 一张社区值班表：清爽、具体，让人相信“来了就能做点事”。
   reasonsToBelieve:
     - 每周六 14:00–17:00
     - 整理书架、陪伴儿童阅读
