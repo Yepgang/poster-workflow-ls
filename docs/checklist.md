@@ -22,6 +22,9 @@
 - [ ] 内容没有超出模板建议长度（标题、副标题、要点）
 - [ ] `variant` 与模板匹配（event: standard/type；notice: standard/cards；statement: standard/center）
 - [ ] `brief` 路径存在，且会和成品一起归档
+- [ ] `family`：每个产品都有 `name` + `image`，产品名与图片逐项对应，数量 ≤ 8
+- [ ] `family`：产品清单与需求/截图一致；没有漏掉或错标型号
+- [ ] `family`：产品图没有拉伸、变形或裁掉主体；产品图清晰度足以支撑当前用途
 
 ## B. 自动检查（渲染器）
 

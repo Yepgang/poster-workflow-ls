@@ -29,7 +29,8 @@
 - **要重新生成或改图**：需要 Node.js 18+ 和本机 Chrome/Edge；
 - Windows 可直接双击 `poster.cmd` / `concept.cmd`；macOS/Linux 用 `node` 命令；
 - 依赖已经 vendored，不需要 `npm install`；
-- 第一次使用建议跑 `node render/render.mjs --all --strict --pack` 验证本机环境（这是自检，不是每张海报都必须跑）。
+- 第一次使用建议跑 `node render/render.mjs --all --strict --pack` 验证本机环境（这是自检，不是每张海报都必须跑）；
+- 在 Windows DSH 环境中，如果 `node` 不在 PATH，`.cmd` 会自动查找 `%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`；Agent 自动化调用建议直接用这个路径调用 `node`，不要用会在结尾暂停的 `.cmd`。
 
 ## 快速开始
 

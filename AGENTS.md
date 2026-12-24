@@ -60,7 +60,14 @@ node render/render.mjs --help
 node render/concept.mjs --help
 ```
 
-需要 Node.js 18+ 和本机 Chrome/Edge；依赖都已 vendored，不需要 `npm install`。`poster.cmd` / `concept.cmd` 是给 Windows 双击用的，自动化调用用 `node`。
+需要 Node.js 18+ 和本机 Chrome/Edge；依赖都已 vendored，不需要 `npm install`。`poster.cmd` / `concept.cmd` 是给 Windows 双击用的，自动化调用用 `node`（它们结尾会暂停，不适合 Agent）。
+
+如果运行环境是 Windows DSH 且 `node` 不在 PATH，可直接用 DSH 自带路径调用，避免 `.cmd` 暂停：
+
+```powershell
+$node = "$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"
+& $node render/render.mjs content/shouqianba/hardware-family.yaml --strict --pack
+```
 
 ## 硬规则
 

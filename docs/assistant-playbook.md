@@ -128,6 +128,8 @@ $node = "node"
 & $node render/render.mjs content/examples/reading-club.yaml
 ```
 
+在 Windows DSH 中如果 `node` 不在 PATH，把 `$node` 换成 `"$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe"`。不要用会暂停的 `.cmd` 做自动化。
+
 批量：
 
 ```powershell
@@ -174,6 +176,7 @@ AI 还必须看图确认：
 - 时间、地点、标签、二维码盒没有溢出；
 - 整体在手机缩小后是否仍然清楚；
 - 有无明显错别字或信息错误。
+- `family` 版本：产品名与图片逐项对应、数量 ≤ 8、视觉重量尽量一致；官网缩略图放大后是否明显发虚。
 
 **没有看图，不要说“已完成”。** 有多个尺寸时，至少看每个尺寸的最终版，或者看最容易溢出的那个尺寸 + 缩略图。
 
