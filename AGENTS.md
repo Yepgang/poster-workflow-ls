@@ -11,6 +11,7 @@
 5. `docs/design-spec.md`：模板、尺寸、颜色、字体。
 6. `docs/checklist.md`：出图前后检查。
 7. 收钱吧品牌项目：`docs/brand-shouqianba.md`。
+8. 专业流程覆盖与缺口：`docs/professional-workflow-audit.md`。
 
 ## 仓库能力
 

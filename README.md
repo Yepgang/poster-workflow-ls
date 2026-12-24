@@ -23,6 +23,14 @@
 - **归档**：每张海报输出独立文件夹，带 `brief.yaml`、`content.yaml`、`manifest.json`、PNG；`--pack` 再补 RGB JPEG 交付包
 - **交付包**：`delivery/web/*.jpg` + README + 带 sha256 的 manifest，适合直接上传平台
 
+## 环境要求
+
+- Node.js 18+；
+- 本机 Chrome 或 Edge；
+- Windows 可直接双击 `poster.cmd` / `concept.cmd`；macOS/Linux 用 `node` 命令；
+- 依赖已经 vendored，不需要 `npm install`；
+- 第一次使用建议先跑 `node render/render.mjs --all --strict --pack` 验证本机环境。
+
 ## 快速开始
 
 1. **换 logo**：把你的 logo 放进 `assets/logo/`，在内容里写 `logo: assets/logo/你的文件.png`。不写 logo 时，左上角显示 `brand` 文字。
@@ -42,6 +50,7 @@
 - 让 AI/新会话按同样方法接单：看 [docs/assistant-playbook.md](docs/assistant-playbook.md)
 - 给直接读仓库的 Agent：先看 [AGENTS.md](AGENTS.md)
 - 第三方库和字体许可：[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- 专业流程对照复核：[docs/professional-workflow-audit.md](docs/professional-workflow-audit.md)
 - “老板说大气/高级/太满”怎么改：看 [docs/feedback-lexicon.md](docs/feedback-lexicon.md)
 - 收钱吧品牌主题与素材说明：看 [docs/brand-shouqianba.md](docs/brand-shouqianba.md)
 - 需求卡模板：看 [briefs/_template.yaml](briefs/_template.yaml)
