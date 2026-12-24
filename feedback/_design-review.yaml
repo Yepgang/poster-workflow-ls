@@ -1,0 +1,30 @@
+# ============================================================
+# 设计复核记录（交付前）
+# 由 Agent/设计师在看完最终图后填写；每项 0-2 分。
+# 评分标准见 docs/design-review-rubric.md
+# 建议保存为 feedback/design-review-<content-id>.yaml
+# ============================================================
+
+id: design-review-<content-id>
+date: "2026-12-31"
+contentId: my-poster
+brief: briefs/my-poster.yaml
+reviewer: ""                    # Agent / 设计师 / 老板
+
+scores:
+  businessFit: 0                # 商业匹配
+  hierarchy: 0                  # 信息层级
+  copy: 0                       # 文案质量
+  originality: 0                # 创意与原创性
+  typography: 0                 # 字体与可读性
+  color: 0                      # 色彩与对比
+  composition: 0                # 构图与留白
+  imagery: 0                    # 图片与资产
+  brand: 0                      # 品牌一致性
+  production: 0                 # 生产就绪
+
+hardBlockers: []                # 时间/地点/二维码/授权/合规等硬伤
+improvements: []                # 建议修改项
+notes: ""
+
+verdict: revise                 # pass（>=16 分）| revise（12-15）| reject（<12 或硬伤）

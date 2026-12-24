@@ -37,6 +37,25 @@ constraints:
   - 不出现具体人名
   - 不承诺志愿服务证书
 
+strategy:
+  businessProblem: 社区图书馆需要稳定的周末志愿者，但报名入口和岗位内容不集中
+  objective: 收到有效报名表单（目标数量待社区确认）
+  audienceInsight: 居民愿意做有用的事，但担心时间投入、门槛和“到底要干什么”
+  proposition: 每周六下午，一起做点有用的事
+  reasonsToBelieve:
+    - 每周六 14:00–17:00
+    - 整理书架、陪伴儿童阅读
+    - 16 岁以上，爱书、有耐心即可
+  offer: 志愿服务，滚动招募
+  competitorContext: 社区志愿活动不少，但具体岗位和报名方式常常不清楚
+  brandVoice:
+    use: [清爽, 可信, 有行动感]
+    avoid: [煽情, 募捐感, 承诺证书]
+  legal:
+    requiredDisclaimers: []
+    claimsToVerify:
+      - 是否提供志愿服务证明/时长，需社区确认
+
 successMetric: 收到有效报名表单数量
 acceptance:
   - 时间地点和工作内容清楚

@@ -12,6 +12,7 @@
 6. `docs/checklist.md`：出图前后检查。
 7. 收钱吧品牌项目：`docs/brand-shouqianba.md`。
 8. 专业流程覆盖与缺口：`docs/professional-workflow-audit.md`。
+9. 交付前 10 项视觉评分：`docs/design-review-rubric.md`；记录模板 `feedback/_design-review.yaml`。
 
 ## 仓库能力
 
@@ -34,23 +35,31 @@
 
 1. 读需求：提取目标、受众、发布位置、核心信息、必须出现的信息、行动入口、素材、感觉。
 2. 缺件：只问真正阻塞出图的问题，一次最多 2 个。不要编造时间、地点、价格、名额、链接、联系人、产品参数。
-3. 需求卡：写 `briefs/<id>.yaml`（模板 `briefs/_template.yaml`）；内容里用 `brief:` 引用它。
+3. 需求卡：写 `briefs/<id>.yaml`（Brief v2，模板 `briefs/_template.yaml`）；内容里用 `brief:` 引用它。先补齐 `strategy`：商业问题、可衡量目标、受众洞察、核心主张、支持证据、品牌语气、合规声明。不要把“觉得好看”当策略。
 4. 做决策：按 `docs/workflow.md` 选模板/主题/尺寸。产品家族用 `family` + `wide`。
 5. 写内容：写到 `content/<场景>/<id>.yaml`，不要写到 `out/`；`out/` 是产物。
 6. 方向稿（可选）：对 `event` / `notice` / `statement` 可先跑 `node render/concept.mjs content/...` 出 A/B/C；`family` 目前直接渲染。
 7. 渲染：最终稿用 `node render/render.mjs content/... --strict --pack`。
-8. 看图：用图像查看工具打开成品 PNG，并检查 `delivery/web/` 的 JPG；对照 `docs/checklist.md`。
-9. 交付：给 PNG/JPG 路径、尺寸、警告和仍需人工确认的点。
-10. 反馈：把老板原话、改动动作、选中方向写到 `feedback/`，更新 `feedback/taste-profile.md`。
+8. 机械复核：运行 `node render/review.mjs content/... --strict`，处理 `review-auto.md` 里的 brief/资产/交付问题。
+9. 看图：用图像查看工具打开成品 PNG，并检查 `delivery/web/` 的 JPG；按 `docs/design-review-rubric.md` 的 10 项逐项打 0/1/2 分，写到 `feedback/design-review-<id>.yaml`。低于 16 分或有硬伤：先改，不交付。
+10. 交付：给 PNG/JPG 路径、尺寸、复核总分、警告和仍需人工确认的点。
+11. 反馈：把老板原话、改动动作、选中方向写到 `feedback/`，更新 `feedback/taste-profile.md`。
 
 ## 常用命令
 
 ```powershell
+# 环境体检 / 一键体检 + 全部示例
+node render/doctor.mjs
+node render/quickstart.mjs
+
 # 最终出图 + 交付包
 node render/render.mjs content/shouqianba/hardware-family.yaml --strict --pack
 
 # 全部示例
 node render/render.mjs --all --strict --pack
+
+# 交付前机械复核
+node render/review.mjs content/shouqianba/hardware-family.yaml --strict
 
 # 方向稿（仅 event/notice/statement）
 node render/concept.mjs content/examples/reading-club.yaml
@@ -58,6 +67,7 @@ node render/concept.mjs content/examples/reading-club.yaml
 # 帮助
 node render/render.mjs --help
 node render/concept.mjs --help
+node render/review.mjs --help
 ```
 
 需要 Node.js 18+ 和本机 Chrome/Edge；依赖都已 vendored，不需要 `npm install`。`poster.cmd` / `concept.cmd` 是给 Windows 双击用的，自动化调用用 `node`（它们结尾会暂停，不适合 Agent）。
@@ -90,6 +100,7 @@ $node = "$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\nod
 brief.yaml             需求卡（如果有）
 content.yaml           本次内容
 manifest.json          尺寸/字节/sha256/质检/版式/logo 等
+review-auto.md         review.mjs 生成的机械复核报告（运行时生成，不提交）
 delivery/              --pack 时生成
   ├─ web/<id>-<format>.jpg
   ├─ README.txt

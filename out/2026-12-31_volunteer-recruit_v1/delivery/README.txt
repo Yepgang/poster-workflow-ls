@@ -6,7 +6,7 @@
 模板 / 主题 / 版式: notice / cool / standard
 需求卡: 上级目录的 brief.yaml
 归档日期 / 版本: 2026-12-31 / v1
-生成时间: 2026-12-24T13:54:40.658Z
+生成时间: 2026-12-24T14:31:01.725Z
 
 可直接上传的 JPEG（RGB）:
   - web/volunteer-recruit-xiaohongshu.jpg  1080×1440  196.2 KB  小红书 3:4

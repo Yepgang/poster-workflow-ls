@@ -39,6 +39,25 @@ constraints:
   - 标题不超过 10 字
   - 不要堆装饰
 
+strategy:
+  businessProblem: 附近居民不知道周六有免费读书会，报名入口分散
+  objective: 让 20 位附近居民扫码报名并到场
+  audienceInsight: 周末想参加低门槛活动，但怕被推销、怕信息不清、怕去了尴尬
+  proposition: 把周末还给一本书：免费、限 20 人的线下共读
+  reasonsToBelieve:
+    - 免费参加
+    - 限 20 人，小而专注
+    - 带一本最近读完的书来
+  offer: 免费，限 20 人
+  competitorContext: 周边活动不少，但缺少“小而熟”的共读氛围
+  brandVoice:
+    use: [温暖, 生活化, 不推销]
+    avoid: [夸张, 焦虑, 急迫]
+  legal:
+    requiredDisclaimers: []
+    claimsToVerify:
+      - 免费、限 20 人、时间地点与主理人确认
+
 successMetric: 扫码报名人数 / 到场人数
 acceptance:
   - 手机信息流里标题一眼可读

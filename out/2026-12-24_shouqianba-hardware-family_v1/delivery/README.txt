@@ -6,7 +6,7 @@
 模板 / 主题 / 版式: family / shouqianba / standard
 需求卡: 上级目录的 brief.yaml
 归档日期 / 版本: 2026-12-24 / v1
-生成时间: 2026-12-24T14:05:21.357Z
+生成时间: 2026-12-24T14:31:20.214Z
 
 可直接上传的 JPEG（RGB）:
   - web/shouqianba-hardware-family-wide.jpg  1920×1080  211.6 KB  横版 16:9（1920×1080）

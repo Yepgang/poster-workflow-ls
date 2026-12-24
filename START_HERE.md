@@ -92,6 +92,8 @@
 
 更详细的说明看 [README.md](<README.md>)；想了解“怎么说需求”看 [许愿说明书](<docs/wish-guide.md>)。
 
+给 Agent/操作者：先读 [AGENTS.md](<AGENTS.md>)；第一次可运行 `node render/quickstart.mjs` 做环境体检并跑全部示例。
+
 ## 两个提醒
 
 - 示例里的二维码指向 `example.com`，正式发布前必须换成真实链接。

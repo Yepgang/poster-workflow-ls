@@ -6,7 +6,7 @@
 模板 / 主题 / 版式: statement / bold / standard
 需求卡: 上级目录的 brief.yaml
 归档日期 / 版本: 2026-12-24 / v1
-生成时间: 2026-12-24T13:54:42.540Z
+生成时间: 2026-12-24T14:31:03.706Z
 
 可直接上传的 JPEG（RGB）:
   - web/weekly-note-moments.jpg  1080×1920  138.1 KB  朋友圈 9:16

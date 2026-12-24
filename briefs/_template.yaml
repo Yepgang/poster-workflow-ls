@@ -34,7 +34,26 @@ references:
   disliked: []                 # 不要做成什么样的参考
 constraints: []                # 老板明确不要/不能改的限制
 
+# ---------- 商业策略（Brief v2）----------
+# 这一层不是排版参数，而是决定“为什么做、对谁说、说什么”。
+strategy:
+  businessProblem: ""          # 老板真正要解决的商业问题/机会
+  objective: ""                # 可衡量目标：报名/到场/扫码/线索...
+  audienceInsight: ""          # 受众现在怎么想、为什么还没行动
+  proposition: ""              # 一句话核心主张（比 keyMessage 更策略）
+  reasonsToBelieve: []         # 支持主张的证据/事实：数据、资质、案例、产品事实
+  offer: ""                    # 价格、优惠、名额、截止时间等
+  competitorContext: ""        # 竞品/替代方案在说什么
+  brandVoice:
+    use: []                    # 要用的词/语气
+    avoid: []                  # 不要用的词/语气
+  legal:
+    requiredDisclaimers: []    # 必须标注的声明/条款
+    claimsToVerify: []         # 需要证据/合规确认的表述
+
 successMetric: ""              # 成功标准：报名/到场/扫码/通知到人...
 acceptance: []                 # 验收清单：怎样算 OK
 approval:
   note: ""                     # 确认方式：微信确认/会议拍板/直接选 A/B/C
+
+notes: ""                      # 临时限制、来源、待确认项

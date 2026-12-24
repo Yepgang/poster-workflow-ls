@@ -12,9 +12,11 @@
 - **4 个模板**：`event`（活动/报名）、`notice`（通知/招募/要点）、`statement`（金句/观点）、`family`（硬件/产品家族）
 - **3 套通用风格 + 1 套品牌主题**：`warm`（暖）、`cool`（清冷）、`bold`（高对比），以及 `shouqianba`（收钱吧黄/深蓝）
 - **4 个尺寸**：`xiaohongshu` 1080×1440、`moments` 1080×1920、`square` 1080×1080、`wide` 1920×1080
-- **需求卡 brief**：先写清目标/受众/必须出现的信息/验收标准；出图时随成品一起归档
+- **需求卡 brief v2**：目标/受众/商业问题/受众洞察/核心主张/支持证据/品牌语气/合规声明/验收标准；出图时随成品一起归档
 - **版式变体**：`event` 支持 standard/type，`notice` 支持 standard/cards，`statement` 支持 standard/center
 - **3 个方向稿**：同一份内容出 A/B/C 三个方向，带 360px 手机预览和一句设计理由，供老板选
+- **交付前设计复核**：`review.mjs` 自动检查 brief 策略字段、成品/manifest、二维码、交付包和图片分辨率；视觉部分用 10 项评分表
+- **一键体检/上手**：`doctor.mjs` 检查环境，`quickstart.mjs` 一次跑完体检 + 全部示例
 - **反馈记录**：反馈模板 + “老板语言→设计动作”词表 + 偏好档，让下一次更准
 - **内容配置 → PNG 一键渲染**：一份 YAML，可同时出多个尺寸
 - **自动校验**：输出尺寸、二维码回读、DOM 布局（标题溢出/区块重叠/出画布）、成品非空白与底部净空、主题对比度；广告法与占位符只提示
@@ -29,7 +31,7 @@
 - **要重新生成或改图**：需要 Node.js 18+ 和本机 Chrome/Edge；
 - Windows 可直接双击 `poster.cmd` / `concept.cmd`；macOS/Linux 用 `node` 命令；
 - 依赖已经 vendored，不需要 `npm install`；
-- 第一次使用建议跑 `node render/render.mjs --all --strict --pack` 验证本机环境（这是自检，不是每张海报都必须跑）；
+- 第一次使用建议跑 `node render/quickstart.mjs`（体检 + 全部示例）；只想验证环境也可以先跑 `node render/doctor.mjs`；
 - 在 Windows DSH 环境中，如果 `node` 不在 PATH，`.cmd` 会自动查找 `%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`；Agent 自动化调用建议直接用这个路径调用 `node`，不要用会在结尾暂停的 `.cmd`。
 
 ## 快速开始
@@ -39,7 +41,8 @@
 3. **先出方向**：运行 `concept.cmd`（或 `node render/concept.mjs content/<id>.yaml`），先拿 A/B/C 三个方向、手机预览和推荐理由。
 4. **老板选方向**：选定 A/B/C 后，把对应的 `variant` / `theme` 写回内容；也可以直接让我改。
 5. **正式出图**：双击 `poster.cmd`，会渲染 `content/` 下所有内容并生成交付包；也可以把单个 YAML 拖到 `poster.cmd` 上。
-6. **取图**：打开 `out/<日期>_<id>_v<版本>/`，PNG 在根目录，可直接上传的 JPEG 在 `delivery/web/`。
+6. **自动复核**：运行 `node render/review.mjs content/<id>.yaml --strict`，处理 `review-auto.md` 里的机械问题；再看图做 10 项视觉评分（`docs/design-review-rubric.md`）。
+7. **取图**：打开 `out/<日期>_<id>_v<版本>/`，PNG 在根目录，可直接上传的 JPEG 在 `delivery/web/`。
 
 更多说明：
 
@@ -47,6 +50,7 @@
 - 完整流程与角色分工：看 [docs/workflow.md](docs/workflow.md)
 - 设计规则与模板结构：看 [docs/design-spec.md](docs/design-spec.md)
 - 出图后的检查清单：看 [docs/checklist.md](docs/checklist.md)
+- 交付前设计评分表：看 [docs/design-review-rubric.md](docs/design-review-rubric.md)
 - 投放尺寸、安全区与交付包：看 [docs/delivery-guide.md](docs/delivery-guide.md)
 - 让 AI/新会话按同样方法接单：看 [docs/assistant-playbook.md](docs/assistant-playbook.md)
 - 给直接读仓库的 Agent：先看 [AGENTS.md](AGENTS.md)
@@ -55,6 +59,7 @@
 - “老板说大气/高级/太满”怎么改：看 [docs/feedback-lexicon.md](docs/feedback-lexicon.md)
 - 收钱吧品牌主题与素材说明：看 [docs/brand-shouqianba.md](docs/brand-shouqianba.md)
 - 需求卡模板：看 [briefs/_template.yaml](briefs/_template.yaml)
+- 设计复核记录模板：看 [feedback/_design-review.yaml](feedback/_design-review.yaml)
 - 反馈记录模板：看 [feedback/_template.yaml](feedback/_template.yaml)
 - 社区项目调研与借鉴记录：看 [docs/community-references.md](docs/community-references.md)
 
@@ -124,22 +129,28 @@ poster/
 │  ├─ event.css / statement.css / notice.css / family.css
 │  ├─ event.html / statement.html / notice.html / family.html
 │  ├─ concept-sheet.html/css  方向稿对比板
-│  └─ themes/                 warm.css / cool.css / bold.css
+│  └─ themes/                 warm.css / cool.css / bold.css / shouqianba.css
 ├─ content/
 │  ├─ _template.yaml          内容模板（不会被 --all 渲染）
-│  └─ examples/               4 个示例内容
+│  ├─ examples/               4 个通用示例内容
+│  └─ shouqianba/             收钱吧硬件家族实战内容
 ├─ briefs/
-│  ├─ _template.yaml          需求卡模板
+│  ├─ _template.yaml          需求卡模板（Brief v2：策略/受众洞察/证据/语气/合规）
 │  └─ *.yaml                  示例需求卡
 ├─ feedback/
-│  ├─ _template.yaml          反馈/决策记录模板
+│  ├─ _template.yaml          老板反馈/决策记录模板
+│  ├─ _design-review.yaml     交付前 10 项设计复核模板
 │  └─ taste-profile.md        老板偏好档
 ├─ render/
 │  ├─ render.mjs              渲染 + 质检 + 归档 + 交付包
 │  ├─ concept.mjs             方向稿生成器（A/B/C + 对比板）
+│  ├─ review.mjs              交付前机械复核（brief/成品/二维码/资产分辨率）
+│  ├─ doctor.mjs              环境体检
+│  ├─ quickstart.mjs          一键体检 + 全部示例
+│  ├─ browser.mjs             跨平台 Chrome/Edge 查找
 │  ├─ build-gallery.py        可选：生成示例总览图
 │  └─ vendor/                 离线依赖（Mustache、js-yaml、qrcode、jsQR、pngjs、jpeg-js encoder）
-├─ docs/                      工作流、许愿、设计规范、检查清单、投放说明、反馈词表、社区参考、AI 操作手册
+├─ docs/                      工作流、许愿、设计规范、检查清单、设计评分表、投放说明、反馈词表、社区参考、AI 操作手册
 └─ out/                       成品；out/concepts/ 是方向稿；.work 是临时文件
 ```
 
@@ -166,6 +177,13 @@ node render/render.mjs content/examples/reading-club.yaml --formats xiaohongshu,
 
 # 有警告也按失败处理
 node render/render.mjs --all --strict
+
+# 环境体检 / 一键体检 + 全部示例
+node render/doctor.mjs
+node render/quickstart.mjs
+
+# 交付前机械复核（处理 review-auto.md 里的问题）
+node render/review.mjs content/examples/reading-club.yaml --strict
 ```
 
 需要 Node.js 18+。如果 `node` 不在 PATH，请先安装 Node.js 或把 `node` 加入 PATH；`poster.cmd` 在找不到 Node 时会提示。
@@ -179,6 +197,7 @@ node render/render.mjs --all --strict
 brief.yaml             当次使用的需求卡（如果提供了 brief）
 content.yaml           当次使用的内容
 manifest.json          尺寸 / 字节 / sha256 / 二维码校验 / 质检结果
+review-auto.md         review.mjs 生成的机械复核报告（运行时生成，不提交）
 delivery/              --pack 时生成
   ├─ web/<id>-<format>.jpg
   ├─ README.txt
@@ -187,8 +206,10 @@ delivery/              --pack 时生成
 
 ## 关键设计
 
+- **先做商业判断，再做视觉**：Brief v2 把商业问题、受众洞察、核心主张、支持证据、品牌语气、合规声明先固定下来；设计不是从“好看”开始。
 - **把专业设计师的流程拆成三段**：先 brief（要解决什么），再方向（老板选 A/B/C），最后精修；不再一上来就排版。
 - **让老板做选择，而不是让小白解释设计**：A/B/C 三个方向 + 360px 手机预览，老板不用懂术语也能选。
+- **机械复核 + 视觉评分**：`review.mjs` 查能自动查的；10 项评分表逼 Agent 真的看图判断，而不是只看“没报错”。
 - **反馈进入系统**：每次选择/否决都记到 `feedback/`，慢慢形成品牌库和老板偏好档。
 - **模板锁定版式，内容只负责变量**：日期、地点、二维码、配图等变化不会破坏视觉结构。
 - **UI 上的“傻瓜”来自底层的标准化**：模板、风格包、尺寸预设、校验规则先准备好，使用时就只剩一句话。

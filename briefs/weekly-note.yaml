@@ -35,6 +35,22 @@ constraints:
   - 不要二维码也可以
   - 标题不能超过 4 行
 
+strategy:
+  businessProblem: 周记需要一条稳定的每周内容，维持朋友圈/群里的存在感
+  objective: 让朋友/同事愿意转发或收藏
+  audienceInsight: 碎片时间看到一句有共鸣的话，愿意停下来
+  proposition: 把日子过成自己喜欢的样子
+  reasonsToBelieve:
+    - 一句话 + 落款，轻量、不推销
+  offer: "—"
+  competitorContext: 信息流里金句很多，需要克制、不吵
+  brandVoice:
+    use: [有力量, 克制, 不说教]
+    avoid: [说教, 花哨, 鸡汤]
+  legal:
+    requiredDisclaimers: []
+    claimsToVerify: []
+
 successMetric: 转发意愿 / 收藏数（主观判断也可）
 acceptance:
   - 缩略图里能读到主句

@@ -6,7 +6,7 @@
 模板 / 主题 / 版式: event / warm / standard
 需求卡: 上级目录的 brief.yaml
 归档日期 / 版本: 2026-12-27 / v1
-生成时间: 2026-12-24T13:54:35.688Z
+生成时间: 2026-12-24T14:30:55.439Z
 
 可直接上传的 JPEG（RGB）:
   - web/reading-club-photo-xiaohongshu.jpg  1080×1440  169.8 KB  小红书 3:4

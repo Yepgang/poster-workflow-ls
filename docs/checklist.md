@@ -40,6 +40,8 @@
 - [ ] 广告法绝对化用语、TODO/待补标记的提示已经确认
 - [ ] 有截图文件、`manifest.json`、`content.yaml`
 - [ ] `manifest.json` 里有字节数、sha256、布局/像素质检结果
+- [ ] `node render/review.mjs content/xxx.yaml --strict` 通过，或已确认剩余警告可接受
+- [ ] `review-auto.md` 里的 brief 策略缺失、低分辨率产品图、交付包缺失已处理
 
 ## C. 目检（最终 PNG）
 
@@ -97,6 +99,7 @@
 - [ ] 警告已处理，或明确告诉用户为什么可以忽略
 - [ ] 返修意见已经回写到内容或模板/主题
 - [ ] 老板的选择/反馈已记到 `feedback/`，并更新了偏好档
+- [ ] 已按 `docs/design-review-rubric.md` 完成 10 项视觉评分，总分 ≥ 16 且无硬性否决项
 
 ## 一句话版
 

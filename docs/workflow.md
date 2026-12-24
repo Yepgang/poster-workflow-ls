@@ -104,7 +104,8 @@
 - 核心信息：只能记住的一句话；
 - 必须出现的信息（时间、地点、二维码、logo 等）；
 - 老板明确不要什么；
-- 验收标准：怎样算过。
+- 验收标准：怎样算过；
+- **Brief v2 商业策略**：商业问题、可衡量目标、受众洞察、核心主张、支持证据、品牌语气（use/avoid）、合规声明和待核实的 claim。
 
 需求卡不决定字体和像素，它决定“做什么、给谁看、怎样算对”。AI 写完后，让用户/老板确认一页即可；不要在未确认方向时进入精修。
 
@@ -245,6 +246,24 @@ node render/render.mjs content/examples/reading-club.yaml
 
 ---
 
+## 阶段 4.5：机械复核
+
+```powershell
+node render/review.mjs content/xxx.yaml --strict
+```
+
+它会检查：
+
+- brief 是否补齐 Brief v2 的商业策略字段；
+- 成品目录/manifest 是否存在，二维码/交付包是否完整；
+- manifest 里的渲染警告、DOM 质检；
+- 产品图/配图的分辨率是否过低；
+- 输出 `out/<...>/review-auto.md`。
+
+这一步只能检查“机器能证明的部分”。brief 缺策略、产品图只有小图、没有 pack，都会被标成 NEEDS REVISION。
+
+---
+
 ## 阶段 5：目检
 
 至少看一遍最终 PNG：
@@ -259,7 +278,7 @@ node render/render.mjs content/examples/reading-club.yaml
 - [ ] logo 是否清楚、没有变形
 - [ ] 使用 `--pack` 时，再看一遍 `delivery/web/` 里的 JPEG，而不是只看 PNG
 
-可以对照 [checklist.md](checklist.md)。AI 出图时应自己先看图再交付。
+可以对照 [checklist.md](checklist.md)；并按 [design-review-rubric.md](design-review-rubric.md) 的 10 项打 0/1/2 分，记录到 `feedback/design-review-<id>.yaml`。总分低于 16 或有硬性否决项：先改，不交付。AI 出图时应自己先看图再交付。
 
 ---
 
@@ -318,11 +337,14 @@ node render/render.mjs content/examples/reading-club.yaml
 一张海报只有在以下都满足时才算完成：
 
 1. 需求卡里的目标、受众、必须出现的信息和验收标准已确认；
-2. 如果有多个方向，老板已经选定 A/B/C；
-3. 内容校验通过，无未处理警告，布局/像素质检通过；
-4. 所有目标尺寸都生成成功；
-5. 二维码在成图中可解码且内容正确（如果有二维码）；
-6. 标题、图片、底部信息没有明显遮挡/溢出；
-7. 活动信息与原始需求一致；
-8. 成品路径和版本已经记录，平台安全区已人工确认；
-9. 老板的选择和反馈已经写入 `feedback/`。
+2. Brief v2 的商业策略字段已补齐，或明确标记待确认；
+3. 如果有多个方向，老板已经选定 A/B/C；
+4. 内容校验通过，无未处理警告，布局/像素质检通过；
+5. 所有目标尺寸都生成成功；
+6. 二维码在成图中可解码且内容正确（如果有二维码）；
+7. 标题、图片、底部信息没有明显遮挡/溢出；
+8. 活动信息与原始需求一致；
+9. `review.mjs --strict` 通过（或已明确接受剩余警告）；
+10. 10 项设计复核总分 ≥ 16，且无硬性否决项；
+11. 成品路径和版本已经记录，平台安全区已人工确认；
+12. 老板的选择和反馈已经写入 `feedback/`。
