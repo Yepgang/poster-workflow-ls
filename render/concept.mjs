@@ -28,12 +28,14 @@ const FORMATS = {
   xiaohongshu: { label: '小红书 3:4（1080×1440）' },
   moments: { label: '朋友圈 9:16（1080×1920）' },
   square: { label: '方图 1:1（1080×1080）' },
+  wide: { label: '横版 16:9（1920×1080）' },
 };
 
 const PHONE_HEIGHT = {
   xiaohongshu: 480,
   moments: 640,
   square: 360,
+  wide: 248,
 };
 
 const THEME_LABEL = {
@@ -121,6 +123,29 @@ const DIRECTION_SETS = {
       desc: '保留版式，换一套色彩气质，适合确认冷暖方向。',
       variant: 'standard',
       theme: 'alt',
+    },
+  ],
+  family: [
+    {
+      key: 'A',
+      label: '标准目录',
+      desc: '4×2 统一卡片，信息完整、便于逐款比较，适合正式产品目录。',
+      variant: 'standard',
+      theme: 'same',
+    },
+    {
+      key: 'B',
+      label: '双主角',
+      desc: '前两款放大为主角，其余 6 款作为支持，适合突出旗舰产品。',
+      variant: 'hero',
+      theme: 'same',
+    },
+    {
+      key: 'C',
+      label: '家族阅兵',
+      desc: '8 款一字排开，一条黄色家族带，适合强调完整矩阵和系列感。',
+      variant: 'lineup',
+      theme: 'same',
     },
   ],
 };
@@ -372,6 +397,10 @@ function main() {
   const format = opts.format || contentFormats[0] || 'xiaohongshu';
   if (!FORMATS[format]) {
     console.error(`未知尺寸: ${format}`);
+    process.exit(1);
+  }
+  if (template === 'family' && format !== 'wide') {
+    console.error('family 模板目前只支持 wide（16:9）方向稿。');
     process.exit(1);
   }
 

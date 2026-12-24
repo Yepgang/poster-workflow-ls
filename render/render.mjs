@@ -50,7 +50,7 @@ const VARIANTS = {
   event: ['standard', 'type'],
   notice: ['standard', 'cards'],
   statement: ['standard', 'center'],
-  family: ['standard'],
+  family: ['standard', 'hero', 'lineup'],
 };
 
 function usage() {
@@ -424,6 +424,13 @@ function prepare(raw, file, opts) {
   }
   if (data.points.length > 5) warnings.push(`要点 ${data.points.length} 条，建议不超过 5 条，否则可能拥挤`);
   if (data.products.length > 8) warnings.push(`产品 ${data.products.length} 款，建议不超过 8 款，否则可能拥挤`);
+  if (
+    data.template === 'family' &&
+    data.variant !== 'standard' &&
+    data.products.length !== 8
+  ) {
+    warnings.push(`family 的 ${data.variant} 方案按 8 款产品设计，当前 ${data.products.length} 款，版式可能留空`);
+  }
   if (data.subtitle.length > 46) warnings.push('副标题较长，建议控制在 46 字以内');
   if (data.ctaNote.length > 26) warnings.push('行动说明较长，建议控制在 26 字以内');
   if (data.qrData.length > 500) warnings.push('二维码内容较长，码点会更密，建议缩短链接');

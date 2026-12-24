@@ -9,7 +9,7 @@
 3. **写需求卡（Brief v2）**：把目标、受众、商业问题、受众洞察、核心主张、支持证据、品牌语气、合规声明、验收标准写到 `briefs/<id>.yaml`；让用户确认关键项。
 4. **做决策**：选模板、主题、尺寸（见下方决策表）。
 5. **写内容草稿**：复制 `content/_template.yaml`，写到 `content/<场景>/<id>.yaml`，并引用 `brief`。
-6. **先出方向稿**：运行 `render/concept.mjs`，给 A/B/C 三个方向和 360px 手机预览。
+6. **先出方向稿**：运行 `render/concept.mjs`，给 A/B/C 三个方向；手机尺寸用 360px 预览，`family` 用 16:9 横版预览。
 7. **让老板选方向**：用户/老板选定 A/B/C 后，把 `variant` / `theme` 写回内容。
 8. **精修**：按选定方向和反馈改内容；改版时 `version` +1。
 9. **渲染**：运行 `render/render.mjs`；正式出稿建议 `--strict --pack`。
@@ -100,7 +100,7 @@
 输出在 `out/concepts/<日期>_<id>_v<版本>/`：
 
 - A/B/C 三个方向，各自是可用的 PNG/content/brief/manifest；
-- `concept-sheet.png`：360px 手机预览 + 一句设计理由的对比板；
+- `concept-sheet.png`：预览 + 一句设计理由的对比板（手机尺寸 360px；family 16:9 横版）；
 - `concept-manifest.json`：每个方向用的 `variant` / `theme`；
 - `README.txt`：告诉老板/用户怎么选。
 
@@ -108,7 +108,8 @@
 
 - `event`：A 稳重清晰（standard）/ B 大字态度（type）/ C 换一种气质（换主题）；
 - `notice`：A 清单直给（standard）/ B 卡片分块（cards）/ C 换一种气质（换主题）；
-- `statement`：A 编辑手记（standard）/ B 居中请柬（center）/ C 换一种气质（换主题）。
+- `statement`：A 编辑手记（standard）/ B 居中请柬（center）/ C 换一种气质（换主题）；
+- `family`：A 标准目录（standard）/ B 双主角（hero，前 2 款放大）/ C 家族阅兵（lineup，8 款一字排开）；只支持 `wide`，B/C 按 8 款产品设计。
 
 老板选定后：把对应方向的 `variant` / `theme` 写回 `content/xxx.yaml`，再正式渲染。方向未定时不要做像素级精修；也不要把三个方向都当终稿交付。
 
@@ -118,11 +119,11 @@
 - `event` 必须写 `title`、`datetime`、`location`。
 - `notice` 必须写 `title`、`points`（2–5 条，字符串数组）。
 - `statement` 必须写 `title`。
-- `family` 必须写 `title`、`products`；每个产品含 `name` + `image`，建议 ≤ 8 款。
+- `family` 必须写 `title`、`products`；每个产品含 `name` + `image`，建议 ≤ 8 款；`hero`/`lineup` 按 8 款设计。
 - 二维码优先 `qrData`；用户已有二维码图片时用 `qr`。
 - 图片路径用工作区相对路径：`assets/images/xxx.jpg`、`assets/logo/xxx.png`。
 - `brief` 写 `briefs/<id>.yaml`；没有就不写，但正式接单应先补齐。
-- `variant` 默认 `standard`；`event` 可 `type`，`notice` 可 `cards`，`statement` 可 `center`。
+- `variant` 默认 `standard`；`event` 可 `type`，`notice` 可 `cards`，`statement` 可 `center`，`family` 可 `hero`/`lineup`。
 - 改版时 `version` +1；不要覆盖旧版本。
 - 写到 `content/` 下，不要写到 `out/`；`out/` 是产物。
 

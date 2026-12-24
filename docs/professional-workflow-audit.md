@@ -23,7 +23,7 @@ brief → 研究与参考 → 内容/信息层级 → 概念方向 → 视觉系
 | 研究/参考 | 找同类、看文化语境、整理 moodboard | `docs/community-references.md`、`docs/brand-shouqianba.md`；无自动抓图/自动 moodboard | 部分 |
 | 策略 | 一句话核心信息、信息优先级 | Brief v2 `strategy` 字段（商业问题/目标/洞察/主张/证据/语气/合规）+ `docs/workflow.md` | 中→强 |
 | 内容 | 删改文案、核对事实、处理二维码/时间地点 | `content/` YAML；自动查占位符/广告法；人工核对事实 | 强 |
-| 概念 | 2–3 个不同方向，先低精度再精修 | `render/concept.mjs`（A/B/C）仅覆盖 event/notice/statement；family 直接渲染 | 部分 |
+| 概念 | 2–3 个不同方向，先低精度再精修 | `render/concept.mjs`（A/B/C）覆盖 event/notice/statement/family；family 有 standard/hero/lineup；仍是模板内变体，不是自由原创概念 | 中 |
 | 视觉系统 | 网格、字体、色彩、图像、焦点、留白 | `templates/` + `themes/` + 品牌主题 + `design-spec.md` | 强 |
 | 制作 | 精确排版、图片处理、矢量/二维码 | `render/render.mjs` + vendored 库 + 产品资产 | 强 |
 | 评审 | 缩略图/手机/实际尺寸检查、收拢意见 | `review.mjs` 机械复核 + `docs/design-review-rubric.md` 10 项评分 + concept-sheet 手机预览 + feedback | 机械强 / 视觉中 |
@@ -39,7 +39,7 @@ brief → 研究与参考 → 内容/信息层级 → 概念方向 → 视觉系
 - 尺寸、二维码回读、DOM 溢出/重叠、非空白、底部净空、主题对比度；
 - 广告法绝对化用语和 TODO/占位符提示；
 - 多尺寸导出、JPEG 交付包、manifest + sha256；
-- 方向稿 A/B/C（限已有方向预设的模板）；
+- 方向稿 A/B/C（已覆盖全部 4 个模板）；
 - 产品卡片/版式变体；
 - brief v2 策略字段完整性、产品/配图分辨率、交付包完整性（`review.mjs`）。
 
@@ -54,15 +54,14 @@ brief → 研究与参考 → 内容/信息层级 → 概念方向 → 视觉系
 
 ## 当前明确的缺口
 
-1. `family` 还没有 A/B/C 方向预设，16:9 产品家族目前直接渲染；
-2. 没有自动的参考图搜索/moodboard（社区参考只做了文档记录）；
-3. 没有浏览器内可编辑 HTML、场景推荐、完整平台信息流模拟；
-4. 没有印刷流程（CMYK、出血、300dpi、PDF/X）；
-5. 没有投放后的数据回收与自动学习（`feedback/` 需要人/Agent 主动写）；
-6. 方向稿目前以手机预览为主，16:9 横幅的预览方式还没做。
+1. 没有自动的参考图搜索/moodboard（社区参考只做了文档记录）；
+2. 没有浏览器内可编辑 HTML、场景推荐、完整平台信息流模拟；
+3. 没有印刷流程（CMYK、出血、300dpi、PDF/X）；
+4. 没有投放后的数据回收与自动学习（`feedback/` 需要人/Agent 主动写）；
+5. 方向稿的 A/B/C 仍是模板内变体，不是自由原创概念；`family` 的 hero/lineup 也按 8 款设计。
 
 ## 使用建议
 
 - 普通海报（活动/通知/金句）：按 `brief → concept A/B/C → 选定 → 精修 → --strict --pack` 走，已经接近专业设计师的重复流程。
-- 产品家族/硬件矩阵：用 `family` + `wide`，先做一版统一网格；第一版不自动出 A/B/C，人工看后再迭代。
+- 产品家族/硬件矩阵：用 `family` + `wide`，先跑 `concept.mjs` 出标准目录 / 双主角 / 家族阅兵三个方向，选中后再精修。
 - 高要求项目：把它当“专业设计师的生产与预检系统”，而不是替代艺术指导；重要创意仍应让设计/Brand 负责人拍板。

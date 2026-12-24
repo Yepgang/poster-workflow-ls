@@ -80,7 +80,7 @@ manifest 的字段参考了 duduhaibao 的思路，但按本项目的目录结�
 ## 后续最值得接的三件事
 
 1. **场景推荐脚本**：输入“家长会 / 读书会 / 周末露营”等一句话，输出模板、主题、尺寸建议（参考 duduhaibao 的 `suggest.py` 与 luobo-design 的行业包）。
-2. **投放前预览**：360px 手机预览已经用在方向稿的 `concept-sheet.png` 里（借鉴 luobo-design 的 `preview-feed.png`）；下一步可以给单张终稿也生成独立的信息流/手机样机预览。
+2. **投放前预览**：手机 360px 预览已经用在方向稿的 `concept-sheet.png` 里（借鉴 luobo-design 的 `preview-feed.png`），`family` 用 16:9 横版预览；下一步可以给单张终稿也生成独立的信息流/手机样机预览。
 3. **可编辑输出**：在成品目录附带一个可点字修改的 HTML（参考 luobo-design 的 `editor.html` / ai-poster-skill 的模板），修改后回写 YAML 再重渲染。
 
 ## 本次之后（2026-12-24）
@@ -88,7 +88,7 @@ manifest 的字段参考了 duduhaibao 的思路，但按本项目的目录结�
 在上述借鉴之外，本项目又补齐了专业流程里的“判断层”和“反馈层”：
 
 - `briefs/`：需求卡，先定目标/受众/验收标准，再进内容；
-- `render/concept.mjs`：同一内容出 A/B/C 三个方向，带 360px 手机预览对比板；
+- `render/concept.mjs`：同一内容出 A/B/C 三个方向，带预览对比板（手机 360px / family 16:9）；
 - 版式变体：event/type、notice/cards、statement/center；
 - `feedback/` 与 `docs/feedback-lexicon.md`：记录老板选择，把“大气/高级/太满”等原话翻译成设计动作。
 

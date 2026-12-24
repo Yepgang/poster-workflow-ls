@@ -17,3 +17,4 @@
 - 智能POS、扫码王5代、收钱音箱目前只有官网导航缩略图，适合屏幕展示；如果要印刷或做大幅面，建议换成内部高清图。
 - 截图中的黑色大屏、白色小屏如果是独立型号，需要确认后再补图。
 - 当前 8 款：收银机、收银称重一体机、智能POS、扫码王5代、小白盒全能王、云打印机P5、收钱音箱、扫码枪。
+- 高清素材需求清单：[docs/asset-request-shouqianba-hardware.md](../../../docs/asset-request-shouqianba-hardware.md)

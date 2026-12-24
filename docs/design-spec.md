@@ -24,7 +24,7 @@
 | `statement` | 72px | 56px | 圆形装饰 |
 
 - 重要信息不要贴边；二维码、时间地点、标题都应在内边距以内。
-- `family` 横版：左右 72px、上 52px、下 34px；产品卡片圆角 26px，4 列 × 2 行最多 8 款。
+- `family` 横版：左右 72px、上 52px、下 34px；标准版产品卡片圆角 26px，4 列 × 2 行最多 8 款；另有 `hero`（2 大 + 6 小）与 `lineup`（8 款一字排开）变体。
 - 标题最多占 2 行（`event` / `notice`）、4 行（`statement`）或 1 行（`family`）；超长时由 `assets/fit.js` 自动缩小字号。
 - 自动缩小只能防止“撑破”，不能保证信息精简。标题建议：`event` ≤ 18 字，`notice` ≤ 16 字，`statement` ≤ 34 字，`family` ≤ 20 字。
 
@@ -141,34 +141,34 @@ topbar:  logo + topnote
 eyebrow: 小标签（如 HARDWARE FAMILY）
 title:   主标题（1 行）
 subtitle:一句总述
-grid:    4×2 产品卡片，每张含产品图 + 名称
+grid:    产品卡片（见下方变体）
 footer:  品牌落款/一句话
 ```
 
 - 必填 `title`、`products`；每个产品需要 `name` 和 `image`，可选 `note`。
-- 建议 8 款以内；超过 8 款会警告。
+- 建议 8 款以内；超过 8 款会警告；`hero` / `lineup` 按 8 款设计，少于 8 款会警告。
 - 产品图统一使用透明底高分辨率图；官网导航缩略图只能作为临时方案。
 - 产品卡使用统一白底/边框/留白，用品牌色做连接，而不是给设备重新上色。
-- 当前 `family` 只提供 `standard` 变体，方向稿脚本暂不适用于 16:9 产品家族。
+- 变体：`standard` 4×2 标准目录；`hero` 前 2 款放大 + 其余 6 款（按 8 款设计）；`lineup` 8 款一字排开，黄色家族带（按 8 款设计）。方向稿脚本已支持 16:9 `family`。
 
 ## 5.1 版式变体与方向稿
 
-每个模板有一个默认变体；`event` / `notice` / `statement` 另有备选。内容里用 `variant` 指定，默认 `standard`。
+每个模板有一个默认变体；`event` / `notice` / `statement` / `family` 另有备选。内容里用 `variant` 指定，默认 `standard`。
 
 | 模板 | `standard` | 备选变体 |
 |---|---|---|
 | `event` | 标题 + 主视觉 + 时间地点 + 二维码 | `type`：去掉大图，标题成为唯一焦点，`artWord` 作淡背景 |
 | `notice` | 编号清单 | `cards`：每条要点独立成卡，适合手机阅读 |
 | `statement` | 左对齐编辑手记 | `center`：居中请柬式排版 |
-| `family` | 4×2 产品家族卡片 | 暂无 |
+| `family` | 4×2 产品家族卡片 | `hero`：前 2 款放大 + 其余 6 款；`lineup`：8 款一字排开黄色家族带 |
 
 方向稿由 `render/concept.mjs` 生成，默认组合：
 
 - A：`standard` + 原主题；
 - B：备选变体 + 原主题；
-- C：`standard` + 相邻主题（warm→cool→bold→warm）。
+- C：`standard` + 相邻主题（warm→cool→bold→warm）；`family` 的 C 是 `lineup` + 原品牌主题。
 
-方向稿只用一个尺寸（默认内容里的第一个 `format`），产出 `concept-sheet.png`：三张 360px 手机预览 + 每个方向的理由。它用于让老板/用户选方向，不是终稿。选定后把 `variant` / `theme` 写回 content，再正式渲染。
+方向稿只用一个尺寸（默认内容里的第一个 `format`），产出 `concept-sheet.png`：手机尺寸用三张 360px 预览，`family` 用三张 16:9 横版预览；每个方向附理由。它用于让老板/用户选方向，不是终稿。选定后把 `variant` / `theme` 写回 content，再正式渲染。
 
 ## 6. 图片与二维码
 

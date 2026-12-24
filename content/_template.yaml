@@ -11,7 +11,7 @@ version: 1                   # 改版时 +1，避免覆盖旧图
 
 template: event              # event(活动/报名) | notice(通知/招募) | statement(金句) | family(产品家族)
 theme: warm                  # warm(暖) | cool(清冷) | bold(高对比) | shouqianba(收钱吧品牌)
-variant: standard            # event: standard/type；notice: standard/cards；statement: standard/center
+variant: standard            # event: standard/type；notice: standard/cards；statement: standard/center；family: standard/hero/lineup
 brief: ""                    # 需求卡路径，如 briefs/your-id.yaml；出图时会一起归档
 formats:                     # 可多选；不写默认只出 xiaohongshu
   - xiaohongshu              # 小红书 3:4，1080×1440

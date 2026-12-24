@@ -10,11 +10,12 @@
 ## 现在能做什么
 
 - **4 个模板**：`event`（活动/报名）、`notice`（通知/招募/要点）、`statement`（金句/观点）、`family`（硬件/产品家族）
+- **`family` 版式**：`standard` 标准目录、`hero` 双主角、`lineup` 家族阅兵
 - **3 套通用风格 + 1 套品牌主题**：`warm`（暖）、`cool`（清冷）、`bold`（高对比），以及 `shouqianba`（收钱吧黄/深蓝）
 - **4 个尺寸**：`xiaohongshu` 1080×1440、`moments` 1080×1920、`square` 1080×1080、`wide` 1920×1080
 - **需求卡 brief v2**：目标/受众/商业问题/受众洞察/核心主张/支持证据/品牌语气/合规声明/验收标准；出图时随成品一起归档
 - **版式变体**：`event` 支持 standard/type，`notice` 支持 standard/cards，`statement` 支持 standard/center
-- **3 个方向稿**：同一份内容出 A/B/C 三个方向，带 360px 手机预览和一句设计理由，供老板选
+- **3 个方向稿**：同一份内容出 A/B/C 三个方向，带预览和一句设计理由，供老板选；`family` 也支持 16:9 横版方向（标准目录 / 双主角 / 家族阅兵）
 - **交付前设计复核**：`review.mjs` 自动检查 brief 策略字段、成品/manifest、二维码、交付包和图片分辨率；视觉部分用 10 项评分表
 - **一键体检/上手**：`doctor.mjs` 检查环境，`quickstart.mjs` 一次跑完体检 + 全部示例
 - **反馈记录**：反馈模板 + “老板语言→设计动作”词表 + 偏好档，让下一次更准
@@ -38,7 +39,7 @@
 
 1. **换 logo**：把你的 logo 放进 `assets/logo/`，在内容里写 `logo: assets/logo/你的文件.png`。不写 logo 时，左上角显示 `brand` 文字。
 2. **先写需求卡**：把你的需求发给我，我会整理成 `briefs/<id>.yaml`；你自己填也可以，模板在 `briefs/_template.yaml`。
-3. **先出方向**：运行 `concept.cmd`（或 `node render/concept.mjs content/<id>.yaml`），先拿 A/B/C 三个方向、手机预览和推荐理由。
+3. **先出方向**：运行 `concept.cmd`（或 `node render/concept.mjs content/<id>.yaml`），先拿 A/B/C 三个方向、预览和推荐理由。
 4. **老板选方向**：选定 A/B/C 后，把对应的 `variant` / `theme` 写回内容；也可以直接让我改。
 5. **正式出图**：双击 `poster.cmd`，会渲染 `content/` 下所有内容并生成交付包；也可以把单个 YAML 拖到 `poster.cmd` 上。
 6. **自动复核**：运行 `node render/review.mjs content/<id>.yaml --strict`，处理 `review-auto.md` 里的机械问题；再看图做 10 项视觉评分（`docs/design-review-rubric.md`）。
@@ -94,7 +95,7 @@ node render/concept.mjs content/examples/reading-club.yaml
 
 生成结果在 `out/concepts/<日期>_<id>_v<版本>/`，包含 A/B/C 三个目录、`concept-sheet.png`、`concept-sheet.html` 和 `concept-manifest.json`。
 
-方向稿选项：`--format`（xiaohongshu/moments/square）、`--out`、`--browser`。也可以双击 `concept.cmd`，或把内容 YAML 拖到它上面。
+方向稿选项：`--format`（xiaohongshu/moments/square/wide）、`--out`、`--browser`。`family` 模板只能用 `wide`。也可以双击 `concept.cmd`，或把内容 YAML 拖到它上面。
 
 ## 实战案例：收钱吧硬件家族
 
@@ -106,6 +107,10 @@ node render/concept.mjs content/examples/reading-club.yaml
 - 需求卡：[briefs/shouqianba-hardware-family.yaml](briefs/shouqianba-hardware-family.yaml)
 - 品牌资产与素材说明：[docs/brand-shouqianba.md](docs/brand-shouqianba.md)
 - 尺寸：1920×1080，横版 16:9；8 款产品，使用官网公开产品图。
+- 方向稿：`node render/concept.mjs content/shouqianba/hardware-family.yaml` 可出标准目录 / 双主角 / 家族阅兵三个 16:9 方向。
+- 高清素材需求：[docs/asset-request-shouqianba-hardware.md](docs/asset-request-shouqianba-hardware.md)
+
+![收钱吧硬件家族方向稿](docs/family-directions-example.png)
 
 ## 目录结构
 
@@ -160,8 +165,11 @@ poster/
 # 渲染一个内容
 node render/render.mjs content/examples/reading-club.yaml
 
-# 先出 3 个方向稿（A/B/C + 手机预览 + 对比板）
+# 先出 3 个方向稿（A/B/C + 预览 + 对比板）
 node render/concept.mjs content/examples/reading-club.yaml
+
+# 16:9 产品家族方向稿
+node render/concept.mjs content/shouqianba/hardware-family.yaml
 
 # 指定方向稿尺寸
 node render/concept.mjs content/examples/reading-club.yaml --format moments
@@ -208,7 +216,7 @@ delivery/              --pack 时生成
 
 - **先做商业判断，再做视觉**：Brief v2 把商业问题、受众洞察、核心主张、支持证据、品牌语气、合规声明先固定下来；设计不是从“好看”开始。
 - **把专业设计师的流程拆成三段**：先 brief（要解决什么），再方向（老板选 A/B/C），最后精修；不再一上来就排版。
-- **让老板做选择，而不是让小白解释设计**：A/B/C 三个方向 + 360px 手机预览，老板不用懂术语也能选。
+- **让老板做选择，而不是让小白解释设计**：A/B/C 三个方向 + 预览（手机 360px / family 16:9），老板不用懂术语也能选。
 - **机械复核 + 视觉评分**：`review.mjs` 查能自动查的；10 项评分表逼 Agent 真的看图判断，而不是只看“没报错”。
 - **反馈进入系统**：每次选择/否决都记到 `feedback/`，慢慢形成品牌库和老板偏好档。
 - **模板锁定版式，内容只负责变量**：日期、地点、二维码、配图等变化不会破坏视觉结构。
@@ -226,7 +234,7 @@ delivery/              --pack 时生成
 - 尚未提供公众号首图 2.35:1 等超宽尺寸模板。
 - 图片只支持本地文件；不自动抓取或生成照片。需要配图时，把图片放到 `assets/images/` 再在内容里引用。
 - 自动检查覆盖尺寸、二维码、DOM 布局、像素质检、对比度、广告法/占位符提示；错别字、信息正确性、平台 UI 遮挡和视觉平衡仍需要人工/目检确认。
-- 方向稿已有 360px 手机预览，但还不是完整的“平台信息流模拟”；也没有浏览器内可编辑 HTML 和场景推荐脚本。
+- 方向稿已有 360px 手机预览；`family` 使用 16:9 横版预览。还不是完整的“平台信息流模拟”；也没有浏览器内可编辑 HTML 和场景推荐脚本。
 - 版式的结构性调整建议改模板或主题，而不是在单张内容上堆一次性样式。
 
 ## 下一步（建议按需扩展）

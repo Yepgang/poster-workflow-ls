@@ -137,6 +137,13 @@ body {
   height: 360px;
 }
 
+.phone.wide {
+  width: 440px;
+  height: 248px;
+  border-width: 8px;
+  border-radius: 20px;
+}
+
 .phone img {
   width: 100%;
   height: 100%;

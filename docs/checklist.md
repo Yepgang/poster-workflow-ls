@@ -8,7 +8,7 @@
 - [ ] Brief v2 的 `strategy` 已补齐：商业问题/目标/受众洞察/主张/证据/品牌语气/合规
 - [ ] 用户/老板确认过需求卡里的关键项
 - [ ] 如果先出了方向稿，老板已经选定 A/B/C 中的一个
-- [ ] `concept-sheet.png` 的 360px 手机预览里，三个方向都能看清主标题
+- [ ] `concept-sheet.png` 的预览里（手机 360px / family 16:9），三个方向都能看清主标题
 - [ ] 选中的 `variant` / `theme` 已经写回内容 YAML
 
 ## A. 渲染前（内容）
@@ -24,6 +24,7 @@
 - [ ] `variant` 与模板匹配（event: standard/type；notice: standard/cards；statement: standard/center）
 - [ ] `brief` 路径存在，且会和成品一起归档
 - [ ] `family`：每个产品都有 `name` + `image`，产品名与图片逐项对应，数量 ≤ 8
+- [ ] `family`：`hero` / `lineup` 按 8 款设计；`hero` 的前两款确实是想放大的主推款
 - [ ] `family`：产品清单与需求/截图一致；没有漏掉或错标型号
 - [ ] `family`：产品图没有拉伸、变形或裁掉主体；产品图清晰度足以支撑当前用途
 

@@ -35,7 +35,7 @@
   → 写需求卡 brief（目标、受众、验收标准）
   → 选模板、主题、尺寸
   → 写 content 草稿
-  → 出 A/B/C 方向稿 + 360px 手机预览
+  → 出 A/B/C 方向稿 + 预览（手机 360px；family 16:9）
   → 老板选方向
   → 精修 content
   → 渲染 + 自动校验
@@ -210,7 +210,7 @@ node render/concept.mjs content/xxx.yaml --format moments
 输出在 `out/concepts/<日期>_<id>_v<版本>/`：
 
 - `A/` `B/` `C/`：三个方向，各自包含 PNG、content、brief、manifest；
-- `concept-sheet.png`：对比板，含 360px 手机预览和一句设计理由；
+- `concept-sheet.png`：对比板，含手机 360px / family 16:9 预览和一句设计理由；
 - `concept-sheet.html`：可点开看大图；
 - `concept-manifest.json` / `README.txt`：方向、版式、主题和采用方法。
 
@@ -218,7 +218,8 @@ node render/concept.mjs content/xxx.yaml --format moments
 
 - `event`：A 稳重清晰（standard）/ B 大字态度（type）/ C 换一种气质（换主题）；
 - `notice`：A 清单直给（standard）/ B 卡片分块（cards）/ C 换一种气质（换主题）；
-- `statement`：A 编辑手记（standard）/ B 居中请柬（center）/ C 换一种气质（换主题）。
+- `statement`：A 编辑手记（standard）/ B 居中请柬（center）/ C 换一种气质（换主题）；
+- `family`：A 标准目录（standard）/ B 双主角（hero）/ C 家族阅兵（lineup）；只支持 `wide`，B/C 按 8 款产品设计。
 
 老板选定后，把对应方向的 `variant` / `theme` 写回内容，再进入正式渲染。方向未定时，不做像素级精修。
 

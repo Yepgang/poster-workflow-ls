@@ -20,7 +20,7 @@
 - 模板：`event`（活动/报名）、`notice`（通知/招募）、`statement`（金句/观点）、`family`（硬件/产品家族）。
 - 主题：`warm`、`cool`、`bold`、`shouqianba`（收钱吧品牌）。
 - 尺寸：`xiaohongshu` 1080×1440、`moments` 1080×1920、`square` 1080×1080、`wide` 1920×1080。
-- `family` 模板使用 `wide` 横版和 `products` 数组（≤ 8 款，每项含 `name` + `image`）。
+- `family` 模板使用 `wide` 横版和 `products` 数组（≤ 8 款，每项含 `name` + `image`）；版式变体：`standard`（4×2）、`hero`（前 2 款放大 + 其余 6 款）、`lineup`（8 款一字排开）。
 - `out/` 里是已验证的示例和实战案例；`briefs/` 是需求卡；`feedback/` 是偏好/决策记录。
 
 ## 收钱吧项目默认值
@@ -38,7 +38,7 @@
 3. 需求卡：写 `briefs/<id>.yaml`（Brief v2，模板 `briefs/_template.yaml`）；内容里用 `brief:` 引用它。先补齐 `strategy`：商业问题、可衡量目标、受众洞察、核心主张、支持证据、品牌语气、合规声明。不要把“觉得好看”当策略。
 4. 做决策：按 `docs/workflow.md` 选模板/主题/尺寸。产品家族用 `family` + `wide`。
 5. 写内容：写到 `content/<场景>/<id>.yaml`，不要写到 `out/`；`out/` 是产物。
-6. 方向稿（可选）：对 `event` / `notice` / `statement` 可先跑 `node render/concept.mjs content/...` 出 A/B/C；`family` 目前直接渲染。
+6. 方向稿（可选）：对 `event` / `notice` / `statement` / `family` 都可先跑 `node render/concept.mjs content/...` 出 A/B/C；`family` 用 `wide`。
 7. 渲染：最终稿用 `node render/render.mjs content/... --strict --pack`。
 8. 机械复核：运行 `node render/review.mjs content/... --strict`，处理 `review-auto.md` 里的 brief/资产/交付问题。
 9. 看图：用图像查看工具打开成品 PNG，并检查 `delivery/web/` 的 JPG；按 `docs/design-review-rubric.md` 的 10 项逐项打 0/1/2 分，写到 `feedback/design-review-<id>.yaml`。低于 16 分或有硬伤：先改，不交付。
@@ -61,8 +61,9 @@ node render/render.mjs --all --strict --pack
 # 交付前机械复核
 node render/review.mjs content/shouqianba/hardware-family.yaml --strict
 
-# 方向稿（仅 event/notice/statement）
+# 方向稿（event/notice/statement/family）
 node render/concept.mjs content/examples/reading-club.yaml
+node render/concept.mjs content/shouqianba/hardware-family.yaml
 
 # 帮助
 node render/render.mjs --help
@@ -87,7 +88,7 @@ $node = "$env:USERPROFILE\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\nod
 - 没有看图不要说“已完成”；至少看每个尺寸的最终图，或最容易溢出的尺寸 + 缩略图。
 - 不要编造活动信息、品牌参数、产品卖点；不确定就问或留空。
 - logo、产品图等品牌资产只用官方来源；不要用 AI 生成的 logo/产品照片。
-- `family` 建议 8 款以内；`wide` 目前只用于 `family`；`family` 的方向稿预设尚未实现。
+- `family` 建议 8 款以内；`hero` / `lineup` 按 8 款设计，少于 8 款会留空；`wide` 目前只用于 `family`。
 - 只做线上/屏幕图；印刷 CMYK、出血、300dpi 尚未支持。
 - 不要提交/公开内部聊天截图、个人姓名或未授权素材；`assets/references/` 是本地参考，不发布。
 
@@ -109,6 +110,6 @@ delivery/              --pack 时生成
 
 ## 已知限制
 
-- 方向稿生成器面向 3:4 / 9:16 / 1:1；16:9 产品家族先直接渲染。
+- 方向稿生成器支持 3:4 / 9:16 / 1:1 / 16:9；16:9 产品家族用 `family` + `wide`。
 - 部分官网产品图只有 160px 导航图，屏幕展示可用，印刷/大幅面建议换高清图。
 - 还没有场景推荐、浏览器内可编辑 HTML、完整平台信息流模拟、印刷流程。
